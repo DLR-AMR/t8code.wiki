@@ -44,4 +44,3 @@
 > [Debugging with valgrind](https://github.com/DLR-AMR/t8code/wiki/Debugging-with-valgrind)  
 > [Test driven development](https://github.com/DLR-AMR/t8code/wiki/Test-driven-development)  
 > [Testing with GoogleTest](https://github.com/DLR-AMR/t8code/wiki/Testing-with-GoogleTest)  
-> [GoogleTest-and-Cmesh](https://github.com/DLR-AMR/t8code/wiki/GoogleTest-and-Cmesh)
