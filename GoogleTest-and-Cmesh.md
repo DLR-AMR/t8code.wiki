@@ -1,14 +1,4 @@
-The files in `t8_cmesh_generator/` enable us to produce the union of sets of parametrized tests. One can use the class `cmesh_cartesian_product_params`to create a new set of cmesh-examples that use all combinations of parameters passed to the constructor. The class 'cmesh_sum_of_sets' is able to merge multiple different sets of cmesh-examples into one. 
-
-The following step-by-step solution will help you too add a new example to the parametrized tests. 
-
-1. Create a new file in `test/t8_cmesh_generator/t8_cmesh_parametrized_examples/`
-2. Create an `std::function` wrapper around the cmesh example that you want to use
-3. (Optional) If not already there, create the vector of values of your paramter-type you want to test over in `t8_cmesh_params.hxx`
-4. Create a function that prints the parameters of your example
-5. Create a `std::function` wrapper around your print-function
-6. Use the `cmesh_cartestion_product_params` to generate all combinations of your parameters
-7. Add your new `cmesh_cartesian_product_params` object to the `cart_prod_vec` in `t8_cmesh_example_sets.hxx`
+Some of our tests require us to test over multiple cmeshes. In the following we explain how to do that and how to add a new example to our test-suite.
 
 # How to write a test that uses cmeshes as parameter
 
@@ -38,3 +28,17 @@ Use ```AllCmeshsParam``` to iterate over all parameter combinations for all cmes
 ```C++
 INSTANTIATE_TEST_SUITE_P (Name, my_cmesh_test, AllCmeshsParam, pretty_print_base_example);
 ```
+# How to add a new cmesh to our test-suite
+
+The files in `t8_cmesh_generator/` enable us to produce the union of sets of parametrized tests. One can use the class `cmesh_cartesian_product_params`to create a new set of cmesh-examples that use all combinations of parameters passed to the constructor. The class 'cmesh_sum_of_sets' is able to merge multiple different sets of cmesh-examples into one. 
+
+The following step-by-step solution will help you too add a new example to the parametrized tests. 
+
+1. Create a new file in `test/t8_cmesh_generator/t8_cmesh_parametrized_examples/`
+2. Create an `std::function` wrapper around the cmesh example that you want to use
+3. (Optional) If not already there, create the vector of values of your paramter-type you want to test over in `t8_cmesh_params.hxx`
+4. Create a function that prints the parameters of your example
+5. Create a `std::function` wrapper around your print-function
+6. Use the `cmesh_cartestion_product_params` to generate all combinations of your parameters
+7. Add your new `cmesh_cartesian_product_params` object to the `cart_prod_vec` in `t8_cmesh_example_sets.hxx`
+
