@@ -1,5 +1,7 @@
 Here, we discuss how to install t8code from the GitHub repository on a Linux machine.
 
+# Build t8code with Autotools
+
 ## Requirements
 
 t8code uses Autotools and you will basically need 
@@ -158,10 +160,12 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/t8code_install/lib
 -lt8 -lp4est -lsc -lm -lz
 ```
 
-### Build t8code with CMake
+# Build t8code with CMake
 
 **Disclaimer: The CMake build system in t8code is in early stages and subject to any changes. We encourage
 you to make code contributions if bugs have been found or if there are missing features.**
+
+## tldr;
 
 For building t8code with CMake the steps for cloning the repository and initializing the git sub-modules must be done as described above.
 
@@ -177,3 +181,72 @@ This may take a while. To see all available configuration options you can call t
 ```
 ccmake /path/to/t8code/repository
 ```
+
+The following sections provide more details regarding the usage of the CMake build system.
+
+## Requirements
+
+- [libsc](https://github.com/cburstedde/libsc) (Included in t8code's git repository)
+- [p4est](https://github.com/cburstedde/p4est) (Included in t8code's git repository)
+- CMake
+- make
+
+## Installing with CMake
+
+0. Clone the repository
+This is the same as for the autotools-based installation.
+```bash
+git clone git@github.com:DLR-AMR/t8code.git
+cd t8code
+git submodule init
+git submodule update
+```
+
+1. Create a build directory
+CMake builds are done out-of-tree in a dedicated build directory. This is traditionally achieved by creating a ``build`` 
+directory at the root of the repository:
+```bash
+mkdir build
+cd build
+```
+
+2. Optional: specify the C and C++ compilers
+This step is not mandatory as CMake is usually able to infer this on its own, but we recommend exporting these variables 
+prior to invoking CMake:
+```bash
+export CC="your favorite C compiler"
+export CXX="your favorite C++ compiler"
+```
+
+3. Invoke CMake
+Configure your build of CMake, and generate the corresponding Makefile:
+```bash
+cmake .. "append your build options here, see dedicated section"
+```
+
+A standard production build:
+```bash
+cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="path/to/your/favorite/folder" -DT8CODE_BUILD_TUTORIALS=OFF -DT8CODE_BUILD_EXAMPLES=OFF
+```
+
+4. Build and install t8code
+```bash
+make install
+```
+
+## Build options
+
+On top of the standard CMake options, we provide the following build options: 
+
+| CMake option                      | Description                                                           | Default value |
+|:---------------------------------:|:---------------------------------------------------------------------:|:-------------:|
+| ``T8CODE_ENABLE_MPI``             | Enable / disable MPI support                                          |   ``ON``      |
+| ``T8CODE_ENABLE_DYNAMIC_LINKAGE`` | Install as a dynamic library (``.so``) / as a static library (``.a``) |   ``ON``      |
+| ``T8CODE_BUILD_TESTS``            | Build the automated test suite (required for ``make test``)           |   ``ON``      |
+| ``T8CODE_BUILD_TUTORIALS``        | Build the tutorials                                                   |   ``ON``      |
+| ``T8CODE_BUILD_EXAMPLES``         | Build the examples                                                    |   ``ON``      |
+
+## Linking against t8code in your own CMake-based project
+
+1. Insert an ``add_subdirectory( path/to/t8code/sources )`` instruction in your top level ``CMakeLists.txt`` file
+2. Add a ``target_link_libraries( your_target PRIVATE T8CODE::T8 )`` instruction for each target depending on t8code
