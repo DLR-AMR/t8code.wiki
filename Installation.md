@@ -173,7 +173,7 @@ cmake /path/to/t8code/repository -DCMAKE_INSTALL_PREFIX="/path/to/install/t8code
 make -j
 make -j install
 ```
-This may take a while. To see all available configuration options you can call the GUI application of cmake.
+This may take a while. To see all available configuration options you can call the interactive interface of CMake.
 ```
 ccmake /path/to/t8code/repository
 ```
