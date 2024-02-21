@@ -14,6 +14,8 @@ Optional
 - The VTK library for advanced VTK output (basic VTK output is provided without linking against VTK)
 - The NetCFD library for NetCFD file output
 
+**Note: t8code has experimental support for building with cmake. For more details see [Build t8code with CMake](#build-t8code-with-cmake).**
+
 ## Installation
 
 ### Clone the repository or download the latest release
@@ -53,7 +55,7 @@ git submodule init
 git submodule update
 ```
 
-### bootstrap
+### Bootstrap
 
 Call the bootstrap script:
 
@@ -154,4 +156,24 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/t8code_install/lib
 -I$HOME/t8code_install/include
 -L$HOME/t8code_install/lib
 -lt8 -lp4est -lsc -lm -lz
+```
+
+### Build t8code with CMake
+
+**Disclaimer: The CMake build system in t8code is in early stages and subject to any changes. We encourage
+you to make code contributions if bugs have been found or if there are missing features.**
+
+For building t8code with CMake the steps for cloning the repository and initializing the git sub-modules must be done as described above.
+
+Afterwards create a build directory, call the configurator and run `make`:
+```bash
+mkdir build
+cd build
+cmake /path/to/t8code/repository -DCMAKE_INSTALL_PREFIX="/path/to/install/t8code/files" 
+make -j
+make -j install
+```
+This may take a while. To see all available configuration options you can call the GUI application of cmake.
+```
+ccmake /path/to/t8code/repository
 ```
