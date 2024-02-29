@@ -34,4 +34,4 @@ To seamlessly integrate the generated files with the t8code mesh management libr
 <img width="266" alt="FreeCAD_to_t8code_example_mesh" src="https://github.com/DLR-AMR/t8code/assets/71825121/269811c2-3f00-43b2-a490-3b9e696703c6">
 
 
-      FreeCAD geometry (FCStd-File)        Geometry opened in Gmsh (BREP-FIle)      Geometry meshed in Gmesh (MSH-File)
+      FreeCAD geometry (FCStd-File)    Geometry opened in Gmsh (BREP-FIle)    Geometry meshed in Gmesh (MSH-File)
