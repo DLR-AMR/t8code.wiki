@@ -34,7 +34,8 @@
  > [Tree Indexing](https://github.com/DLR-AMR/t8code/wiki/Tree-indexing)  
  > [Running on JUWELS using Slurm](https://github.com/DLR-AMR/t8code/wiki/Setting-up-t8code-on-JUWELS-(or-other-Slurm-based-systems))  
  > [Overview of the most used API functions](https://github.com/DLR-AMR/t8code/wiki/The-most-important-API-functions)  
- > [Known issues](https://github.com/DLR-AMR/t8code/wiki/Known-issues)  
+ > [Known issues](https://github.com/DLR-AMR/t8code/wiki/Known-issues)
+ > [Workflow - FreeCAD to t8code](https://github.com/DLR-AMR/t8code/wiki/Workflow-%E2%80%90-FreeCAD-Geometry-to-t8code-mesh)
 
 ### Developer's Guide
 
