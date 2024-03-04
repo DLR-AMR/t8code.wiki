@@ -18,27 +18,23 @@ Our strategy is as follows:
 
 1. Implement and add the new test cases.
 
-2. Add the GoogleTest Macro `GTEST_SKIP()` to your tests, such that it will be skipped when t8code executes its tests.
- See: https://google.github.io/googletest/advanced.html#skipping-test-execution
+2. Add `DISABLED_` befor the name of your test or test-suite, such that it will be compiled, but not exectued. 
+ See: https://google.github.io/googletest/advanced.html#temporarily-disabling-tests
 
 Example:
 ```C++
-TEST(SkipTest, DoesSkip) {
-  GTEST_SKIP() << "Skipping single test";
-  EXPECT_EQ(0, 1);  // Won't fail; it won't be executed
+TEST(DISABLED_MyTest, SimpleTest) {
+  ...
 }
 
-class SkipFixture : public ::testing::Test {
+class DISABLED_TestSuite : public ::testing::Test {
  protected:
   void SetUp() override {
-    GTEST_SKIP() << "Skipping all tests for this fixture";
+    ...
   }
 };
 
-// Tests for SkipFixture won't be executed.
-TEST_F(SkipFixture, SkipsOneTest) {
-  EXPECT_EQ(5, 7);  // Won't fail
-}
+INSTANTIATE_TEST_SUITE_P (NewFeatureTests, DISABLED_TestSuite, ..., ...);
 ```
 
 3. If it does not exist yet, create a new issue covering the bug/feature.
@@ -47,11 +43,10 @@ TEST_F(SkipFixture, SkipsOneTest) {
 
 ```C++
 /* This test tests the functionality described in Issue: [LINK] 
- * Remove the GTEST_SKIP() macros when you start working on the issue.
+ * Remove `DISABLED_` from the name of the Test(suite) or use --gtest_also_run_disabled_tests when you start working on the issue. 
  */
-TEST(SkipTest, DoesSkip) {
-  GTEST_SKIP() << "Skipping single test";
-  EXPECT_EQ(0, 1);  // Won't fail; it won't be executed
+TEST(DISABLED_MyTest, DisabledTest) {
+  ...
 }
 ```
 
@@ -60,5 +55,5 @@ TEST(SkipTest, DoesSkip) {
 // Issue text here
 
 For this issue, tests have already been implemented at [PATH/TO/TEST1] [PATH/TO/TEST2] ... .
-Remember to activate the tests by removing any `GTEST_SKIP()` macros when you start working on this issue.
+Remember to enable the tests by removing any DISABLED_` in the names when you start working on this issue, or to use --gtest_also_run_disabled_tests during execution of the test.
 ```
