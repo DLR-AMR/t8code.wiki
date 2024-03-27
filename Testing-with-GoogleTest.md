@@ -62,8 +62,10 @@ Some of our tests require us to test over multiple cmeshes. In the following we 
 
 ## How to write a test that uses cmeshes as parameter
 
-You can use the parameterized tests of GoogleTest to do so. The parameter passed to the test has the type `cmesh_example_base *`. To create the cmesh from the parameter you use the member-function `cmesh_create()`. The class does not take ownership of the cmesh, so you are responsible for its memory.  Therefore the class your test-suite uses should look like this:
+You can use the parameterized tests of GoogleTest to do so. The parameter passed to the test has the type `cmesh_example_base *` that is defined in `test/t8_cmesh_generator/t8_cmesh_example_sets.hxx`. To create the cmesh from the parameter you use the member-function `cmesh_create()`. The class does not take ownership of the cmesh, so you are responsible for its memory.  Therefore the class your test-suite uses should look like this:
 ```C++
+#include "test/t8_cmesh_generator/t8_cmesh_example_sets.hxx"
+
 class my_cmesh_test: public testing::TestWithParam<cmesh_example_base *> {
  protected:
   void
