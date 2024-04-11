@@ -309,9 +309,9 @@ for (iface = 0; iface < T8_DTRI_NUM_FACES; ++iface) ...
 instead of
 ```
 for (iface = 0; iface < 3; ++iface)
+```
 
 * Avoid using non-standard datatypes like, for example, `uint`. Stick to the common identifiers like `int`, `uint32_t`, `double`, `size_t`, etc.
-```
 
 ## Application Programming Interface (API)
 
