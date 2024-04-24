@@ -71,7 +71,6 @@ If you want to use a debugger or Valgrind, but do not want to perform all additi
 use the above configure line without `--enable-debug`.
 
 For a serial configuration that links against the NetCFD library:
->>>>>>> zoltan/master
 
 `configure CFLAGS=-O3 CXXFLAGS=-O3 --with-netcdf`
 
