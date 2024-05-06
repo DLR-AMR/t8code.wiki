@@ -7,6 +7,7 @@ You will find the code to this example in the `tutorials/general/t8_tutorial_bui
 In the last tutorials we learned how to create a forest, adapt it, and how to store data. We also learned about algorithms for partitioning, balancing and creating a ghost layer. In all these previous tutorials predefined meshes were used. In this tutorial we learn how to define a user defined mesh in two- and three dimensions. In both examples we define and use different tree classes and join the different trees to create the domain. In order to be able to reflect the results, the meshes are stored in `.vtu` files.
 
 ## Steps of how to define a mesh
+The cmesh defines the topology of a given domain and is the coarsest possible mesh.
 ### 1. Definition of all vertices
 In a first step an array with all is defined. Independent of the fact if a mesh is defined two- or three dimensional, each point is defined by three coordinates. The vertices are ordered in a listing of points for each cell. Thus, there can be duplicates in the list.
 
