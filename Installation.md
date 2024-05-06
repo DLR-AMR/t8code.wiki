@@ -182,6 +182,11 @@ This may take a while. To see all available configuration options you can call t
 ccmake /path/to/t8code/repository
 ```
 
+If you want to run all unit tests do
+```bash
+make -j test
+```
+
 The following sections provide more details regarding the usage of the CMake build system.
 
 ## Requirements
