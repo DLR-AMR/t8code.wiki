@@ -254,6 +254,6 @@ t8_cmesh_set_join (cmesh, 0, 2, 0, 4, 0);
 t8_cmesh_set_join (cmesh, 1, 3, 0, 4, 0);
 t8_cmesh_set_join (cmesh, 2, 5, 0, 0, 0);
 t8_cmesh_set_join (cmesh, 3, 5, 1, 1, 0);
-t8_cmesh_set_join (cmesh, 4, 5, 4, 4, 0);
+t8_cmesh_set_join (cmesh, 4, 5, 4, 4, 2);
 ```
   
