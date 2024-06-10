@@ -111,16 +111,18 @@ If you really need to commit code that does not pass the indent test, using `IND
 
 ## Comments
 
-We use C-Style multiple line comments throughout.
+We prefer C++-style comments.
+```C++
+// Some comment.
+```
 
+C-style multiple line comments are still permitted, if so desired.
 ```C++
 /* Use this to comment a single line. */
 
-// Not this.
-
 /* Multiple line comments
  * should start each line with a '*'
- * And end with a new line.
+ * and end with a new line.
  */
 
 /* Each comment line should start and end with a space. */
@@ -132,15 +134,14 @@ English grammar, correct spelling and proper punctuation. Again,
 add margins (whitespaces) between the text and the comment markers.
 
 ```C++
-/* This is a comment written as a complete sentence, ending with a dot
- * and keeping proper margins (one whitespace) towards the '*' markers.
- */
+// This is a comment written as a complete sentence, ending with a dot
+// and keeping proper margins (one whitespace) after the comment markers.
 ```
 
 Of course, short statements, resp. remarks, are also ok.
 
 ```C++
-/* Checking for xyz. */
+// Checking for xyz.
 ... some code ...
 ```
 
@@ -152,10 +153,9 @@ to describe function parameters and `\return` to describe the return value.
 Do this even in `.c` and `.cxx` files that are not compiled with Doxygen.
 
 ```C++
-/** Implements the integers identity function.
- *  \param [in] x  The input value.
- *  \return        The value \a x will be returned.
- */
+// Implements the integers identity function.
+// \param [in] x  The input value.
+// \return        The value \a x will be returned.
 int identity (int x) 
 {
   return x;
