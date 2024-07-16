@@ -243,15 +243,32 @@ make install
 
 On top of the standard CMake options, we provide the following build options: 
 
-| CMake option                      | Description                                                           | Default value |
-|:---------------------------------:|:---------------------------------------------------------------------:|:-------------:|
-| ``T8CODE_ENABLE_MPI``             | Enable / disable MPI support                                          |   ``ON``      |
-| ``T8CODE_ENABLE_DYNAMIC_LINKAGE`` | Install as a dynamic library (``.so``) / as a static library (``.a``) |   ``ON``      |
-| ``T8CODE_BUILD_TESTS``            | Build the automated test suite (required for ``make test``)           |   ``ON``      |
-| ``T8CODE_BUILD_TUTORIALS``        | Build the tutorials                                                   |   ``ON``      |
-| ``T8CODE_BUILD_EXAMPLES``         | Build the examples                                                    |   ``ON``      |
+| CMake option                       | Description                                                           | Default value |
+|:----------------------------------:|:---------------------------------------------------------------------:|:-------------:|
+| ``T8CODE_ENABLE_MPI``              | Enable / disable MPI support                                          |   ``ON``      |
+| ``T8CODE_ENABLE_VTK``              | Enable / disable VTK support                                          |   ``OFF``     |
+| ``T8CODE_ENABLE_OCC``              | Enable / disable OpenCASCADE support                                  |   ``OFF``     |
+| ``T8CODE_BUILD_AS_SHARED_LIBRARY`` | Install as a dynamic library (``.so``) / as a static library (``.a``) |   ``ON``      |
+| ``T8CODE_USE_SYSTEM_SC``           | Use system-installed sc library                                       |   ``OFF``     |
+| ``T8CODE_USE_SYSTEM_P4EST``        | Use system-installed p4est library                                    |   ``OFF``     |
+| ``T8CODE_BUILD_TESTS``             | Build the automated test suite (required for ``make test``)           |   ``ON``      |
+| ``T8CODE_BUILD_TUTORIALS``         | Build the tutorials                                                   |   ``ON``      |
+| ``T8CODE_BUILD_EXAMPLES``          | Build the examples                                                    |   ``ON``      |
+| ``T8CODE_BUILD_BENCHMARKS``        | Build the benchmarks                                                  |   ``ON``      |
+| ``BUILD_DOCUMENTATION``            | Build the documentation                                               |   ``ON``      |
+| ``BUILD_SPHINX_DOCUMENTATION``     | Build documentation using sphinx                                      |   ``OFF``     |
 
 ## Linking against t8code in your own CMake-based project
 
 1. Insert an ``add_subdirectory( path/to/t8code/sources )`` instruction in your top level ``CMakeLists.txt`` file
 2. Add a ``target_link_libraries( your_target PRIVATE T8CODE::T8 )`` instruction for each target depending on t8code
+
+If you have installed t8code with the CMake build system, you can alternatively add to your `CMakeLists.txt`:
+```
+find_package( T8CODE REQUIRED )
+target_link_libraries( your_target PRIVATE T8CODE::T8 )
+```
+When launching CMake, you may have to provide the root directory of t8code's installation:
+```
+cmake /path/to/project -DT8CODE_ROOT=/path/to/t8code/install/dir
+```
