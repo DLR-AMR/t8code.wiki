@@ -68,8 +68,8 @@ The most important functions for constructing and modifying a forest:
 
 
 
-Forests are usually unreferenced (thus, possibly deleted) when they are used as input to construct a new forest (for example when you adapt a forest). To keep a forest alive beyond such an operation, use `[t8_forest_ref](https://dlr-amr.github.io/t8code/doc/v1.6.0/t8__forest__general_8h.html#a87ef4ae265d4f6e47c125894fb142977)` before.
-To unreference a forest manually when it is no longer needed, use `[t8_forest_unref](https://dlr-amr.github.io/t8code/doc/v1.6.0/t8__forest__general_8h.html#a905cc95650b71404bc6e9a5c82199ed5)`.
+Forests are usually unreferenced (thus, possibly deleted) when they are used as input to construct a new forest (for example when you adapt a forest). To keep a forest alive beyond such an operation, use [t8_forest_ref](https://dlr-amr.github.io/t8code/doc/v1.6.0/t8__forest__general_8h.html#a87ef4ae265d4f6e47c125894fb142977) before.
+To unreference a forest manually when it is no longer needed, use [t8_forest_unref](https://dlr-amr.github.io/t8code/doc/v1.6.0/t8__forest__general_8h.html#a905cc95650b71404bc6e9a5c82199ed5).
 
 
 t8_forest_vtk_write_file
