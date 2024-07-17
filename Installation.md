@@ -243,20 +243,20 @@ make install
 
 On top of the standard CMake options, we provide the following build options: 
 
-| CMake option                       | Description                                                           | Default value |
-|:----------------------------------:|:---------------------------------------------------------------------:|:-------------:|
-| ``T8CODE_ENABLE_MPI``              | Enable / disable MPI support                                          |   ``ON``      |
-| ``T8CODE_ENABLE_VTK``              | Enable / disable VTK support                                          |   ``OFF``     |
-| ``T8CODE_ENABLE_OCC``              | Enable / disable OpenCASCADE support                                  |   ``OFF``     |
-| ``T8CODE_BUILD_AS_SHARED_LIBRARY`` | Install as a dynamic library (``.so``) / as a static library (``.a``) |   ``ON``      |
-| ``T8CODE_USE_SYSTEM_SC``           | Use system-installed sc library                                       |   ``OFF``     |
-| ``T8CODE_USE_SYSTEM_P4EST``        | Use system-installed p4est library                                    |   ``OFF``     |
-| ``T8CODE_BUILD_TESTS``             | Build the automated test suite (required for ``make test``)           |   ``ON``      |
-| ``T8CODE_BUILD_TUTORIALS``         | Build the tutorials                                                   |   ``ON``      |
-| ``T8CODE_BUILD_EXAMPLES``          | Build the examples                                                    |   ``ON``      |
-| ``T8CODE_BUILD_BENCHMARKS``        | Build the benchmarks                                                  |   ``ON``      |
-| ``BUILD_DOCUMENTATION``            | Build the documentation                                               |   ``ON``      |
-| ``BUILD_SPHINX_DOCUMENTATION``     | Build documentation using sphinx                                      |   ``OFF``     |
+| CMake option                          | Description                                                           | Default value |
+|:-------------------------------------:|:---------------------------------------------------------------------:|:-------------:|
+| ``T8CODE_ENABLE_MPI``                 | Enable / disable MPI support                                          |   ``ON``      |
+| ``T8CODE_ENABLE_VTK``                 | Enable / disable VTK support                                          |   ``OFF``     |
+| ``T8CODE_ENABLE_OCC``                 | Enable / disable OpenCASCADE support                                  |   ``OFF``     |
+| ``T8CODE_BUILD_AS_SHARED_LIBRARY``    | Install as a dynamic library (``.so``) / as a static library (``.a``) |   ``ON``      |
+| ``T8CODE_USE_SYSTEM_SC``              | Use system-installed sc library                                       |   ``OFF``     |
+| ``T8CODE_USE_SYSTEM_P4EST``           | Use system-installed p4est library                                    |   ``OFF``     |
+| ``T8CODE_BUILD_TESTS``                | Build the automated test suite (required for ``make test``)           |   ``ON``      |
+| ``T8CODE_BUILD_TUTORIALS``            | Build the tutorials                                                   |   ``ON``      |
+| ``T8CODE_BUILD_EXAMPLES``             | Build the examples                                                    |   ``ON``      |
+| ``T8CODE_BUILD_BENCHMARKS``           | Build the benchmarks                                                  |   ``ON``      |
+| ``T8CODE_BUILD_DOCUMENTATION``        | Build the documentation                                               |   ``OFF``     |
+| ``T8CODE_BUILD_SPHINX_DOCUMENTATION`` | Build documentation using sphinx                                      |   ``OFF``     |
 
 ## Linking against t8code in your own CMake-based project
 
