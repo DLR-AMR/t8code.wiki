@@ -12,10 +12,11 @@ The coarse mesh interface.
 
 Use these to create a cmesh from one of the provided examples or a `.msh` file:
 
-
+```
 t8_cmesh_new…
-[t8_cmesh_from_msh_file](https://dlr-amr.github.io/t8code/doc/v1.6.0/t8__cmesh__readmshfile_8h.html#a8ed1717cf36d4fc27e0994dce1dade7c)
 
+[t8_cmesh_from_msh_file](https://dlr-amr.github.io/t8code/doc/v1.6.0/t8__cmesh__readmshfile_8h.html#a8ed1717cf36d4fc27e0994dce1dade7c)
+```
 To partition an existing cmesh:
 
 ```
