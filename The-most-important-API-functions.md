@@ -19,6 +19,14 @@ t8_cmesh_new…
 ```
 To partition an existing cmesh:
 
+test-
+<pre>
+<a href="https://dlr-amr.github.io/t8code/doc/v1.6.0/t8__cmesh_8c.html#a0519e5e1547bdc72c73b478bbc1f6e70">t8_cmesh_init</a>
+<a href="https://dlr-amr.github.io/t8code/doc/v1.6.0/t8__cmesh_8c.html#aec27dd0425316269576fa4c69d7121e4">t8_cmesh_set_derive</a>
+<a href="https://dlr-amr.github.io/t8code/doc/v1.6.0/t8__cmesh_8c.html#ae640d2a19a094bfdceaa7d33084a9b8b">t8_cmesh_set_partition_uniform</a>
+<a href="https://dlr-amr.github.io/t8code/doc/v1.6.0/t8__cmesh__commit_8c.html#ac819795480f1b8fe562e3561761a0184">t8_cmesh_commit</a>
+</pre>
+
 ```
 [t8_cmesh_init](https://dlr-amr.github.io/t8code/doc/v1.6.0/t8__cmesh_8c.html#a0519e5e1547bdc72c73b478bbc1f6e70)
 [t8_cmesh_set_derive](https://dlr-amr.github.io/t8code/doc/v1.6.0/t8__cmesh_8c.html#aec27dd0425316269576fa4c69d7121e4)
