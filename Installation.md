@@ -249,6 +249,7 @@ On top of the standard CMake options, we provide the following build options:
 | ``T8CODE_ENABLE_VTK``                 | Enable / disable VTK support                                          |   ``OFF``     |
 | ``T8CODE_ENABLE_OCC``                 | Enable / disable OpenCASCADE support                                  |   ``OFF``     |
 | ``T8CODE_BUILD_AS_SHARED_LIBRARY``    | Install as a dynamic library (``.so``) / as a static library (``.a``) |   ``ON``      |
+| ``T8CODE_BUILD_PEDANTIC``             | Compile t8code with `-Wall -pedantic -Werror` as done in the Github CI|   ``OFF``     |
 | ``T8CODE_USE_SYSTEM_SC``              | Use system-installed sc library                                       |   ``OFF``     |
 | ``T8CODE_USE_SYSTEM_P4EST``           | Use system-installed p4est library                                    |   ``OFF``     |
 | ``T8CODE_BUILD_TESTS``                | Build the automated test suite (required for ``make test``)           |   ``ON``      |
