@@ -241,6 +241,8 @@ make install
 
 ## Build options
 
+You can use the standar CMake options, including `CMAKE_CXX_FLAGS=FLAGS` and `CMAKE_C_FLAGS=FLAGS` to set compiler flags.
+
 On top of the standard CMake options, we provide the following build options: 
 
 | CMake option                          | Description                                                           | Default value |
