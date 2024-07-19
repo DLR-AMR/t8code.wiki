@@ -1,6 +1,13 @@
 # Coding Guidelines
 
 ## Contributing
+
+### General info
+
+If you plan a large contribution we encourage you to contact us beforehand by creating a new "Feature request" issue and discussing the implementation with us. This way we can guarantee a quick code review process.
+
+### Pull requests
+
 We welcome all contributions to our library.
 For a successful contribution to `t8code` we ask you to open up a draft pull request ([Draft PR](https://github.blog/2019-02-14-introducing-draft-pull-requests/)) into https://github.com/DLR-AMR/t8code/ as soon as you start implementing. 
 That way we can give you tips and discuss your implementation while you are working on it and hopefully avoid big changes in your code after a lot of work has already been done. 
@@ -11,6 +18,10 @@ For example, you can post a first PR for a new interface/function declarations a
 As soon as you consider a part of your work finished, you should post a PR.
 
 Use the label "Follow-up PR" to mark it as piece of your contribution. Use the same name of your branches and an increasing number to show that the PRs are related (for example: "`my_new_feature [2/n]`" for the second PR of `N` for a new feature).
+
+### Licensing
+
+Contributors are required to put their contributions under the FreeBSD license. To do so, add a file `doc/author_NAME.txt` with the content "I place my contributions to t8code under the FreeBSD license. FIRSTNAME LASTNAME \<EMAIL\>"
 
 ## Indentation
 
