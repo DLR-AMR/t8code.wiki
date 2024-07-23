@@ -7,7 +7,7 @@ You will find the code for these tutorials in the `tutorials/` folder of `t8code
 ## Building the tutorials
 
 The tutorials are build together with t8code when you invoke `make`.
-In order to build them when using CMake, specify the option `-DT8CODE_BUILD_TUTORIALS=ON`, which is the default.
+In order to build them when using CMake, make sure that you set `-DT8CODE_BUILD_TUTORIALS=ON`, which is set by default.
 
 ## General
 
