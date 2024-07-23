@@ -4,6 +4,11 @@ There are two kinds of tutorials for `t8code`: The general tutorials, which lead
 Furthermore, there are feature tutorials, which detail on more advanced or additional features of `t8code`.
 You will find the code for these tutorials in the `tutorials/` folder of `t8code`.
 
+## Building the tutorials
+
+The tutorials are intended to be build with t8code itself when you invoke `make`.
+In order to build them when using CMake, specify the option `-DT8CODE_BUILD_TUTORIALS=ON`, which is the default.
+
 ## General
 
  - [Step 0   Hello World](https://github.com/holke/t8code/wiki/Step-0---Hello-World) - Setting up an application and using `t8code`'s logging function.
