@@ -15,6 +15,7 @@ t8code uses Autotools and you will basically need
 Optional
 - The VTK library for advanced VTK output (basic VTK output is provided without linking against VTK)
 - The NetCFD library for NetCFD file output
+- The OpenCASCADE library for CAD-based refinement
 
 **Note: t8code has experimental support for building with cmake. For more details see [Build t8code with CMake](#build-t8code-with-cmake).**
 
