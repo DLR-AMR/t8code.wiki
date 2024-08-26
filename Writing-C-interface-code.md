@@ -34,7 +34,7 @@ available to any C application.
 ```c
 // file: t8code/src/t8_module/t8_some_class.h
 
-/*
+/**
  * Doxygen documentation.
  */
 int
