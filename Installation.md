@@ -191,6 +191,8 @@ If you want to run all unit tests do
 make -j test
 ```
 
+---
+
 The following sections provide more details regarding the usage of the CMake build system.
 
 ## Requirements
