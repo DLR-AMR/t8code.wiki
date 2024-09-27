@@ -11,6 +11,7 @@ t8code uses Autotools and you will basically need
 - automake
 - libtool
 - make
+- MPI (MPI support for t8code is enabled by default. Disable this option if linking against MPI is not required.)
 
 Optional
 - The VTK library for advanced VTK output (basic VTK output is provided without linking against VTK)
@@ -167,6 +168,8 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/t8code_install/lib
 you to make code contributions if bugs have been found or if there are missing features.**
 
 ## tldr;
+
+See further down below for a longer more detailed step-by-step guide.
 
 For building t8code with CMake the steps for cloning the repository and initializing the git sub-modules must be done as described above.
 
