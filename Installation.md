@@ -199,6 +199,7 @@ The following sections provide more details regarding the usage of the CMake bui
 - [p4est](https://github.com/cburstedde/p4est) (Included in t8code's git repository)
 - CMake
 - make
+- MPI (MPI support for t8code is enabled by default. Disable this option if linking against MPI is not required.)
 
 ## Installing with CMake
 
