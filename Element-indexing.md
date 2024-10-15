@@ -27,7 +27,7 @@ The tree local index is specific to elements that belong to a particular tree wi
 The function `t8_forest_get_tree_element_offset` returns the local index of a tree's first element.
 We can convert between local index and tree local index by:
 
-`local index = t8_forest_get_tree_element_offset + tree local index`
+`local index = t8_forest_get_tree_element_offset(forest, treeid) + tree local index`
 
 ## 4. Linear ID
 The linear id is a hypothetical index of the element in a uniform grid. It is mostly used internally. 
