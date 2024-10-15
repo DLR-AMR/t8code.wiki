@@ -17,14 +17,15 @@ Each process has its own set of elements, which are numbered locally from 0 to n
  
 
 `t8_forest_get_first_local_element_id` function returns the global index of the first element of a process.
-Thus, we can compute the global index of an element from its local index by:
+Thus, we can convert between global index and local index by:
 
 `global_index = t8_forest_get_first_local_element_id(forest) + local_index`
 
 ## 3. Tree local index 
 The tree local index is specific to elements that belong to a particular tree within a process. Each process can manage multiple trees and each tree contains a subset of elements. The tree local index enumerates elements within a particular tree from 0 to t−1, where t is the number of elements **in that tree** on **the current process**.
 
-Here we get the local index by adding the tree local index to the tree element offset using the `t8_forest_get_tree_element_offset` function.
+The function `t8_forest_get_tree_element_offset` returns the local index of a tree's first element.
+We can convert between local index and tree local index by:
 
 `local index = t8_forest_get_tree_element_offset + tree local index`
 
