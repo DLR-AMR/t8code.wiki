@@ -9,7 +9,8 @@ When iterating over the elements in a mesh we recommend to iterate over all loca
 ## 1. Global index
 The global index refers to the unique identification of **all elements** across **all processes**. This means that every element in the mesh, regardless of which process it is handled by, is given a unique number in the range 0 to N−1, where N is the total number of elements **across all processes**.
 
-In this example we retrieve the global index by using the `t8_forest_get_first_local_element_id` function and adding it to the local index.
+`t8_forest_get_first_local_element_id` function returns the global index of the first element of a process.
+Thus, we can compute the global index of an element from its local index by:
 
 `global_index = t8_forest_get_first_local_element_id(forest) + local_index`
 
