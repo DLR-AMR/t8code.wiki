@@ -31,8 +31,7 @@
 ### User guides
 
  > [Documentation](https://github.com/DLR-AMR/t8code/wiki/documentation)  
- > [Tree Indexing](https://github.com/DLR-AMR/t8code/wiki/Tree-indexing)
- > [Element Indexing](https://github.com/DLR-AMR/t8code/wiki/Element-indexing)
+ > [Tree Indexing](https://github.com/DLR-AMR/t8code/wiki/Tree-indexing)  
  > [Running on JUWELS using Slurm](https://github.com/DLR-AMR/t8code/wiki/Setting-up-t8code-on-JUWELS-(or-other-Slurm-based-systems))  
  > [Overview of the most used API functions](https://github.com/DLR-AMR/t8code/wiki/The-most-important-API-functions)  
  > [Known issues](https://github.com/DLR-AMR/t8code/wiki/Known-issues)  
