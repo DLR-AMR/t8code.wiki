@@ -6,6 +6,8 @@ Most of our functions require a tree id and a tree local index as input.
 
 When iterating over the elements in a mesh we recommend to iterate over all local trees and for each tree to iterate over its elements.
 
+See also [Tree indexing](https://github.com/DLR-AMR/t8code/wiki/Tree-indexing)
+
 ## 1. Global index
 The global index refers to the unique identification of **all elements** across **all processes**. This means that every element in the mesh, regardless of which process it is handled by, is given a unique number in the range 0 to N−1, where N is the total number of elements **across all processes**.
 
