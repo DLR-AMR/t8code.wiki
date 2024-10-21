@@ -213,6 +213,24 @@ Functions that belong to a particular struct interface should all have the same 
 
 For example all functions in the forest API have `t8_forest` as a prefix.
 
+###C++ specific naming Conventions
+
+For structs/classes/free functions we keep the convention to adhere to the snake_case with a leading 't8' prefix. 
+
+Member function and member variables use the snake_case, but without the t8 prefix (the t8-prefix is already in the class name).
+
+Template parameters use the CamelCase with leading T for template:
+```
+template <typename TType>
+class t8_snake_case{
+   void snake_case(const TType variable){
+      return;
+   }
+   ...
+   int fourty_two = 42;
+};
+```
+
 ### Naming scheme
 
 We use the lowercase [snake_case](https://en.wikipedia.org/wiki/Snake_case) naming convention for functions, structs, classes and variable names:
