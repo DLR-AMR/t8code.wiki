@@ -45,21 +45,21 @@ $ ./scripts/t8indent src/t8_foo.c
 
 Sometimes the indentation script cannot indent a part of the code properly, or produces ugly results.
 So you need to double-check the file after indentation.
-If you encounter a piece of code that is not indented properly, you can use the `/* *INDENT-OFF* */` and `/* *INDENT-ON* */`
+If you encounter a piece of code that is not indented properly, you can use the `/* clang-format off */` and `/* clang-format on */`
 comments to deactivate indentation for a part of the code:
 
 ```C++
-/* *INDENT-OFF* */
+/* clang-format off */
 /* Now the code here will be left unchanged by t8indent */
 
-/* *INDENT-ON* */
+/* clang-format on */
 
 /* The code here will be indented by t8indent */
 ```
 
 You can `grep` the code base for these keywords in order to see some of the fails of `t8indent`.
 
-Additional scripts to help with indentation, can be found in the `scripts` folder, see also the corresponding [README file.](https://github.com/holke/t8code/tree/develop/scripts#readme)
+Additional scripts to help with indentation, can be found in the `scripts` folder, see also the corresponding [README file.](https://github.com/DLR-AMR/t8code/tree/develop/scripts#readme)
 
 ## Spell checking
 
