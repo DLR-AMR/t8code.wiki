@@ -331,21 +331,21 @@ Note, that this change is introduced quite recently to t8code and a lot of legac
 * Output parameters in function declarations should come after input parameters.
 
 * Use a new declaration line for each variable, even if they are of the same type:
-```
+```C++
 int foo;
 int bar;
 ```
 instead of
-```
+```C++
 int foo, bar;
 ```
 
 * Avoid "magic numbers". If you use a number as input that has a proper meaning that is not immediately clear from the context, give this variable a name. Either by using a constant variable or a preprocessor macro.
-```
+```C++
 for (iface = 0; iface < T8_DTRI_NUM_FACES; ++iface) ...
 ```
 instead of
-```
+```C++
 for (iface = 0; iface < 3; ++iface)
 ```
 
