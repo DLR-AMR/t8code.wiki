@@ -197,7 +197,7 @@ All our code must be free of memory leaks. Check your code with `valgrind` and `
 
 We use the prefix `t8` to indicate `t8code`'s namespace. Thus, every function, struct and class should have a `t8` prefix.
 
-```
+```C++
 t8_foo (int x)
 {
    /* Do something useful */
@@ -220,7 +220,7 @@ For structs/classes/free (non-member) functions we keep the convention to adhere
 Member functions and member variables use the `snake_case`, but without the `t8_` prefix (the t8-prefix is already in the class name).
 
 Template parameters use the `CamelCase` with leading `T` for templates:
-```
+```C++
 template <typename TType>
 class t8_snake_case{
    void snake_case(const TType variable){
@@ -235,13 +235,13 @@ class t8_snake_case{
 
 We use the lowercase [snake_case](https://en.wikipedia.org/wiki/Snake_case) naming convention for functions, structs, classes and variable names:
 
-```
+```C++
 t8_prefix_explanatory_name
 ```
 
 For compiler macros, we use SCREAMING_SNAKE_CASE with all uppercase letters:
 
-```
+```C++
 T8_MACRO_NAME
 ```
 
@@ -260,7 +260,7 @@ The debugging mode (configure option `--enable-debug`) can and should be used to
 
 You can recognize the debugging mode because the macro `T8_ENABLE_DEBUG` is set.
 
-```C
+```C++
 #ifdef T8_ENABLE_DEBUG
 /* Code that is only executed in debugging mode */
 #endif
@@ -279,7 +279,7 @@ A typical usage of assertions is to check for implicit assumptions.
 Consider a function `void t8_foo (t8_forest_t forest);` that operates on a forest, but requires the forest to be committed.
 We can use `T8_ASSERT` to check the incoming argument in debugging mode.
 
-```C
+```C++
 void t8_foo (t8_forest_t forest)
 {
   T8_ASSERT (t8_forest_is_committed (forest));
