@@ -9,7 +9,7 @@ A recommended call for the program is:
 
 `mpirun -np N ./t8_time_forest_partition -g -b -C 0.8 -x -0.4 -X -0.3 -l 4 -r 3 -O -o -T 0.05`
 
-This will build a 1 million element mesh, you can increase the -l value if that's to small and runs to quickly.
+This will build a 1 million element mesh, you can increase the `-l` value if that's to small and runs to quickly.
 
 ## Overview of the options:
 | Option | Description | recommendation |
@@ -41,6 +41,6 @@ Here is the resulting mesh:
 | Option | Description | recommendation |
 |---|---|---|
 | -f | The cmesh is constructed from a .msh (Gmsh) file with the give prefix | Cannot be used with `-O` or `-L`. |
-| -g | Together with -f: The dimension of the coarse mesh. | 2 or 3 |
+| -g | Together with `-f`: The dimension of the coarse mesh. | 2 or 3 |
 | -c | The cmesh is constructed from a collection of cmesh files. Created with t8_cmesh_save. | Cannot be used with `-O` or `-L`. |
 | -n | The number of cmesh files. | If n=1 then the cmesh will be replicated throughout the test. |
