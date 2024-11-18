@@ -21,9 +21,9 @@ This will build a 1 million element mesh, you can increase the -l value if that'
 | -X | Where the band of fine elements stops | increase for more fine elements |
 | -l | Uniform refinement level | every step multiplies number of elements by 8 |
 | -r | How many refinement levels from the uniform level | change at will |
-| -O | Use cylindrical geometry | substitute with -L if `t8code` isn't linked against OpenCascade |
+| -O | Use cylindrical geometry | substitute with `-L` if `t8code` isn't linked against OpenCascade |
 | -o | Do not produce VTK output | Keep it while measuring runtime. For debugging/checking the mesh, leave it out. |
-| -T | Simulated time span | Divide by two for each additional uniform level. T has to be > 0. |
+| -T | Simulated time span | Divide by two for each additional uniform level. `T` has to be > 0. |
 | -h | Display a short help message | |
 
 ## Example
@@ -40,7 +40,7 @@ Here is the resulting mesh:
 ## Advanced options:
 | Option | Description | recommendation |
 |---|---|---|
-| -f | The cmesh is constructed from a .msh (Gmsh) file with the give prefix | Cannot be used with -O or -L. |
+| -f | The cmesh is constructed from a .msh (Gmsh) file with the give prefix | Cannot be used with `-O` or `-L`. |
 | -g | Together with -f: The dimension of the coarse mesh. | 2 or 3 |
-| -c | The cmesh is constructed from a collection of cmesh files. Created with t8_cmesh_save. | Cannot be used with -O or -L. |
+| -c | The cmesh is constructed from a collection of cmesh files. Created with t8_cmesh_save. | Cannot be used with `-O` or `-L`. |
 | -n | The number of cmesh files. | If n=1 then the cmesh will be replicated throughout the test. |
