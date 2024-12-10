@@ -50,3 +50,4 @@
 > [Writing C interface code](https://github.com/DLR-AMR/t8code/wiki/Writing-C-interface-code) 
 
 ### Updates
+> [v4.0.0-RC1](https://github.com/DLR-AMR/t8code/wiki/Update-4.0.0%E2%80%90RC1)
