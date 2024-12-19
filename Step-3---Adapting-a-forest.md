@@ -112,7 +112,7 @@ int level = ts->t8_element_level (element);
 We want to refine or coarsen an element depending on its distance from a given point.
 In order to do so, we need to compute the coordinates of its midpoint via
 ```C
-t8_forest_element_centroid (forest_from, which_tree, elements[0], tree_vertices, centroid);
+t8_forest_element_centroid (forest_from, which_tree, elements[0], centroid);
 ```
 which stores the coordinates into the variable `double centroid[3]`.
 However, it also needs `tree_vertices` as input. These are the coordinates of the vertices
