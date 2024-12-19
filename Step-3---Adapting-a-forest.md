@@ -115,15 +115,6 @@ In order to do so, we need to compute the coordinates of its midpoint via
 t8_forest_element_centroid (forest_from, which_tree, elements[0], centroid);
 ```
 which stores the coordinates into the variable `double centroid[3]`.
-However, it also needs `tree_vertices` as input. These are the coordinates of the vertices
-of the current tree. They are needed since we do not store the element's coordinates explicitly
-but can compute them from the tree's vertex coordinates since the elements follow a structured
-refinement scheme.
-
-We compute these with
-```C
-const double *tree_vertices = t8_forest_get_tree_vertices (forest_from, which_tree);
-```
 
 All we need to do now is to compute the distance between `centroid` and our point `(0.5,0.5,1)`
 and depending on certain thresholds refine the element, coarsen the family or do nothing.
