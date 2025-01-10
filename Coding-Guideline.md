@@ -30,11 +30,11 @@ Use the label "Follow-up PR" to mark it as piece of your contribution. Use the s
 
 ### Review Process
 
-As soon as someone has been assigned responsible for you PR the review process starts. Some improvements will be suggested by our [indentation](https://github.com/DLR-AMR/t8code/wiki/Coding-Guideline#indentation) and [spell-checking](https://github.com/DLR-AMR/t8code/wiki/Coding-Guideline#spell-checking) workflow, some by us and maybe we want to further discuss a detail of your contribution. 
+As soon as on of the development team has been assigned responsible for your PR the review process starts. Some improvements will be suggested by our [indentation](https://github.com/DLR-AMR/t8code/wiki/Coding-Guideline#indentation) and [spell-checking](https://github.com/DLR-AMR/t8code/wiki/Coding-Guideline#spell-checking) workflow, some by us and maybe we want to further discuss a detail of your contribution. 
 
-After the first remarks have been made you will be assigned again to the PR and you can react and all comments and suggestions. When you are done please remove yourself as an assignee and assign the reviewer again, such that they will be notified again.
+After the first remarks have been made you will be assigned again to the PR and you can respond to all comments and suggestions. When you are done please remove yourself as an assignee and assign the reviewer again, so that they will be notified again.
 
-We hope to ensure an efficient review process that way. 
+We hope to ensure an efficient review process that way.
 
 ### Licensing
 
