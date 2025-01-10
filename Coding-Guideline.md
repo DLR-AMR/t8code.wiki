@@ -28,6 +28,14 @@ As soon as you consider a part of your work finished, you should post a PR.
 
 Use the label "Follow-up PR" to mark it as piece of your contribution. Use the same name of your branches and an increasing number to show that the PRs are related (for example: "`my_new_feature [2/n]`" for the second PR of `N` for a new feature).
 
+### Review Process
+
+As soon as someone has been assigned responsible for you PR the review process starts. Some improvements will be suggested by our indentation and spell-checking action, some by us and maybe we want to further discuss a detail of your contribution. 
+
+After the first remarks have been made you will be assigned again to the PR and you can react and all comments and suggestions. When you are done please remove yourself as an assignee and assign the reviewer again, such that they will be notified again.
+
+We hope to ensure an efficient review process that way. 
+
 ### Licensing
 
 Contributors are required to put their contributions under the FreeBSD license. To do so, add a file `doc/author_NAME.txt` with the content "I place my contributions to t8code under the FreeBSD license. FIRSTNAME LASTNAME \<EMAIL\>"
