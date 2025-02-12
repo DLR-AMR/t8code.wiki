@@ -37,7 +37,7 @@
  > [Overview of the most used API functions](https://github.com/DLR-AMR/t8code/wiki/The-most-important-API-functions)  
  > [Known issues](https://github.com/DLR-AMR/t8code/wiki/Known-issues)  
  > [Workflow - FreeCAD to t8code](https://github.com/DLR-AMR/t8code/wiki/Workflow-%E2%80%90-FreeCAD-Geometry-to-t8code-mesh)  
- > [Reproducing Scaling Resluts](https://github.com/DLR-AMR/t8code/wiki/Reproducing-Scaling-Results)
+ > [Reproducing Scaling Results](https://github.com/DLR-AMR/t8code/wiki/Reproducing-Scaling-Results)
 
 ### Developer's Guide
 
