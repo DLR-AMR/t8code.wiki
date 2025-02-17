@@ -11,7 +11,6 @@ To use this feature, we have to fulfill some requirements:
 2. The used mesh has to be written in the [`Gmsh`'s `.msh` 4.X format](https://gmsh.info/doc/texinfo/gmsh.html#MSH-file-format). Moreover, the parametric export option from `Gmsh` has to be enabled.  
 3. The CAD file has to be written in [`OpenCASCADE`'s `.brep` format](https://dev.opencascade.org/doc/overview/html/specification__brep_format.html).
 4. The `OpenCASCADE` version of `Gmsh` (Help button in the `Gmsh` GUI) must not be higher than the `OpenCASCADE` version `t8code` is linked to.
-5. The mesh has to be hex/quad-only.  
 
 ### Generating a CAD geometry and mesh
 
@@ -20,11 +19,11 @@ Generally, we can use every Software, which supports the `.brep` file format: [`
 Note: _If you are using `Gmsh` for the generation of geometries, make sure to export the CAD geometry into a `.brep` file and import it again before meshing. `Gmsh` has an internal geometry indexing system based on the order of geometry generation. In the resulting `.brep` file, the geometries have different indices than in `Gmsh` itself. This can result in different `.msh` files in which the mesh nodes are attributed to the wrong geometries. By reloading the `.brep` file into `Gmsh`, `Gmsh` adapts the indexing of the `.brep` file._  
 
 Henceforth, we are going to generate a CAD geometry and mesh with `Gmsh`. For this, we use the scripting language `.geo` from `Gmsh`. We provide a 2D and 3D version of this example, but for now, we will take a look at the 3D version: If we take a look at the `t8_features_curved_meshes_generate_cmesh_hex.geo` file in the tutorials directory, we can see how the CAD file and mesh are created.  
-You can execute this script with `gmsh t8_features_curved_meshes_generate_cmesh_hex.geo` which will generate the files `airfoil_windtunnel_hexahedra.brep` and `airfoil_windtunnel_hexahedra.msh`.
-After the two-dimensional definition of the NACA CAD geometry, it is extruded and meshed hex-only. Note, that the `.brep` file is reloaded before the meshing, as discussed before.
+You can execute this script with `gmsh t8_features_curved_meshes_generate_cmesh_<elem_type>.geo` which will generate the files `airfoil_windtunnel_<elem_type>.brep` and `airfoil_windtunnel_<elem_type>.msh`.
+Note, that the `.brep` file is reloaded before the meshing, as discussed before.
 <p align="center">
-<img src="https://github.com/holke/t8code/wiki/pictures/tutorials/feature_curved_meshes_naca6412_brep.png" width="46%">
-<img src="https://github.com/holke/t8code/wiki/pictures/tutorials/feature_curved_meshes_naca6412_mesh.png" width="46%">
+<img src="https://github.com/DLR-AMR/t8code/wiki/pictures/tutorials/feature_curved_meshes_naca6412_brep.png" width="46%">
+<img src="https://github.com/DLR-AMR/t8code/wiki/pictures/tutorials/feature_curved_meshes_naca6412_mesh.png" width="46%">
 </p>
 
 ### Generating a curved mesh
@@ -35,7 +34,7 @@ Now we can generate our curved, adaptive mesh. For this, we build our `cmesh` fr
 cmesh = t8_cmesh_from_msh_file (fileprefix, 0, sc_MPI_COMM_WORLD, 3, 0, occ || surface);
 /* Construct a forest from the cmesh */
 forest = t8_forest_new_uniform (cmesh,
-                                t8_scheme_new_default_cxx (),
+                                t8_scheme_new_default (),
                                 level, 0, comm);
 ```
 Note, that we use the same `msh` file reader as usual. Hence, we only have to provide one file prefix and therefore the mesh and CAD files have to have the same file prefix.  
@@ -101,6 +100,6 @@ After loading the mesh into `ParaView`, we can set the `Nonlinear Subdivision Le
 The same tutorial can also be used with 2D meshes. To do this, simply use the provided `t8_features_curved_meshes_generate_cmesh_2d.geo` script, to generate the 2D `brep` and `msh` file and use the CLI option `-d2`. Here, every routine works in the 2D dimension, but also a limitation becomes observable:  
 In the geometry refinement mode, the dorsal and ventral side of the NACA profile are not refined correctly.
 <p align="center">
-<img src="https://github.com/holke/t8code/wiki/pictures/tutorials/feature_curved_meshes_surface_refinement.png" width="90%">
+<img src="https://github.com/DLR-AMR/t8code/wiki/pictures/tutorials/feature_curved_meshes_surface_refinement.png" width="90%">
 </p>
 This happens, because some elements touch the NACA profile only with their vertices and not with a whole edge. We plan, to overcome this limitation in the future.
