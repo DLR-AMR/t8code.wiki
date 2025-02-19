@@ -55,7 +55,7 @@ Additionally, the extension introduces the new `EXPECT_*_MPI` and `ASSERT_*_MPI`
 **Whenever you need to ASSERT something and carry out parallel communication afterwards, you must use one of the ASSERT_*_MPI macros.**
 **Otherwise, the test could run in a deadlock.**
 
-For more information, see https://github.com/DLR-SC/googletest_mpi/blob/feature/mpi_nonblocking_expect/googletest/docs/MPIGuide.md
+For more information, see https://github.com/DLR-SC/googletest_mpi/blob/main/googletest/docs/MPIGuide.md
 
 # GoogleTest and Cmeshes
 Some of our tests require us to test over multiple cmeshes. In the following we explain how to do that and how to add a new example to our test-suite.
