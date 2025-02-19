@@ -45,7 +45,7 @@ ASSERT_EQ(dual_face, checkface) << “Wrong dual face. Expected “ << checkface
 
 Since t8code is designed as an MPI parallel library, the tests are executed in parallel as well.
 
-However, the original GoogleTest is not designed for MPI parallel use. Hence, we use the [MPI extension](https://github.com/DLR-SC/googletest_mpi/tree/feature/mpi_nonblocking_expect-1.10.0/).
+However, the original GoogleTest is not designed for MPI parallel use. Hence, we use the [MPI extension](https://github.com/DLR-SC/googletest_mpi).
 
 This extension communicates the test result automatically among all processes in `MPI_COMM_WORLD`.
 Hence, if the test fails on one process it fails on all processes. This ensures that the failure is definitely reported.
@@ -55,7 +55,7 @@ Additionally, the extension introduces the new `EXPECT_*_MPI` and `ASSERT_*_MPI`
 **Whenever you need to ASSERT something and carry out parallel communication afterwards, you must use one of the ASSERT_*_MPI macros.**
 **Otherwise, the test could run in a deadlock.**
 
-For more information, see https://github.com/DLR-SC/googletest_mpi/blob/feature/mpi_nonblocking_expect-1.10.0/googletest/docs/MPIGuide.md
+For more information, see https://github.com/DLR-SC/googletest_mpi/googletest/docs/MPIGuide.md
 
 # GoogleTest and Cmeshes
 Some of our tests require us to test over multiple cmeshes. In the following we explain how to do that and how to add a new example to our test-suite.
