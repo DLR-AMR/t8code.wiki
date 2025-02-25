@@ -279,15 +279,16 @@ Debugging mode is not performance critical and you can use it for expensive chec
 Note, however, that these will not be executed in release mode (without `--enable-debug`), so it should only be used for code that is not required for the successful operation of t8code.
 
 ## Compiler Macros to activate/deactivate sections on compiler flags
+
 Certain parts of t8code are only compiled when a specific compiler flag has been set, for example sections to write debug-output are only used if the flag `T8_ENABLE_DEBUG` is set.
 Compiler Macros enabling/disabling sections of the code should always start with `T8_ENABLE_`. 
-A code block should be encapsulated using `if`, e.g.
+A code block should be encapsulated using `#if`, e.g.
 ```C++
 #if T8_ENABLE_MPI
 /* mpi-specific code here */
 #endif
 ```
-The script check_macros.scp can be used to check the correct usage of such compiler flags. If you have copied our pre-commit script it will check your code before commiting. 
+The script `scripts/check_macros.scp` can be used to check the correct usage of such compiler flags. If you have copied our pre-commit script it will check your code before commiting. 
 We are aware that the current state of t8code does not always fulfill this condition yet, but it will. 
 
 
