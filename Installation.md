@@ -10,6 +10,7 @@ breaking release of t8code. Till then the install instructions can be found [her
 - [p4est](https://github.com/cburstedde/p4est) (Included in t8code's git repository)
 - CMake (>v3.16)
 - make
+- A CPP Compiler supporting C++20
 - MPI (MPI support for t8code is enabled by default. Disable this option if linking against MPI is not required.)
 
 ## Installing with CMake
@@ -55,28 +56,42 @@ cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="path/to/your/favorit
 make install
 ```
 
+## Known issues
+
+- t8code uses the C++20 standard and older compiler versions might not support this. g++ for example supports it fully since version 10. 
+
 ## Build options
 
 You can use the standard CMake options, including `CMAKE_CXX_FLAGS=FLAGS` and `CMAKE_C_FLAGS=FLAGS` to set compiler flags.
 
 On top of the standard CMake options, we provide the following build options: 
 
-| CMake option                          | Description                                                           | Default value |
-|:-------------------------------------:|:---------------------------------------------------------------------:|:-------------:|
-| ``T8CODE_ENABLE_MPI``                 | Enable / disable MPI support                                          |   ``ON``      |
-| ``T8CODE_ENABLE_VTK``                 | Enable / disable VTK support                                          |   ``OFF``     |
-| ``T8CODE_ENABLE_OCC``                 | Enable / disable OpenCASCADE support                                  |   ``OFF``     |
-| ``T8CODE_BUILD_AS_SHARED_LIBRARY``    | Install as a dynamic library (``.so``) / as a static library (``.a``) |   ``ON``      |
-| ``T8CODE_BUILD_PEDANTIC``             | Compile t8code with `-Wall -pedantic -Werror` as done in the Github CI|   ``OFF``     |
-| ``T8CODE_USE_SYSTEM_SC``              | Use system-installed sc library                                       |   ``OFF``     |
-| ``T8CODE_USE_SYSTEM_P4EST``           | Use system-installed p4est library                                    |   ``OFF``     |
-| ``T8CODE_BUILD_TESTS``                | Build the automated test suite (required for ``make test``)           |   ``ON``      |
-| ``T8CODE_BUILD_TUTORIALS``            | Build the tutorials                                                   |   ``ON``      |
-| ``T8CODE_BUILD_EXAMPLES``             | Build the examples                                                    |   ``ON``      |
-| ``T8CODE_BUILD_BENCHMARKS``           | Build the benchmarks                                                  |   ``ON``      |
-| ``T8CODE_BUILD_FORTRAN_INTERFACE``    | Build t8code's Fortran interface                                      |   ``OFF``     |
-| ``T8CODE_BUILD_DOCUMENTATION``        | Build the documentation                                               |   ``OFF``     |
-| ``T8CODE_BUILD_SPHINX_DOCUMENTATION`` | Build documentation using sphinx                                      |   ``OFF``     |
+| CMake option                             | Description                                                           | Default value  |
+|:----------------------------------------:|:---------------------------------------------------------------------:|:--------------:|
+| ``T8CODE_ENABLE_MPI``                    | Enable / disable MPI support                                          |   ``ON``       |
+| ``T8CODE_ENABLE_VTK``                    | Enable / disable VTK support                                          |   ``OFF``      |
+| ``T8CODE_ENABLE_OCC``                    | Enable / disable OpenCASCADE support                                  |   ``OFF``      |
+| ``T8CODE_ENABLE_NETCDF``                 | Enable / disable netCDF support                                       |   ``OFF``      |
+| ``T8CODE_BUILD_AS_SHARED_LIBRARY``       | Install as a dynamic library (``.so``) / as a static library (``.a``) |   ``ON``       |
+| ``T8CODE_BUILD_WALL``                    | Compile t8code with `-Wpedantic` as done in the GitHub CI             |   ``OFF``      |
+| ``T8CODE_BUILD_WPEDANTIC``               | Compile t8code with `-Wpedantic` as done in the GitHub CI             |   ``OFF``      |
+| ``T8CODE_BUILD_WERROR``                  | Compile t8code with `-Werror` as done in the GitHub CI                |   ``OFF``      |
+| ``T8CODE_BUILD_WEXTRA``                  | Compile t8code with `-Wextra`                                         |   ``OFF``      |
+| ``T8CODE_USE_SYSTEM_SC``                 | Use system-installed sc library                                       |   ``OFF``      |
+| ``T8CODE_USE_SYSTEM_P4EST``              | Use system-installed p4est library                                    |   ``OFF``      |
+| ``T8CODE_BUILD_TESTS``                   | Build the automated test suite (required for ``ctest``)               |   ``ON``       |
+| ``T8CODE_BUILD_TUTORIALS``               | Build the tutorials                                                   |   ``ON``       |
+| ``T8CODE_BUILD_EXAMPLES``                | Build the examples                                                    |   ``ON``       |
+| ``T8CODE_BUILD_BENCHMARKS``              | Build the benchmarks                                                  |   ``ON``       |
+| ``T8CODE_BUILD_FORTRAN_INTERFACE``       | Build t8code's Fortran interface                                      |   ``OFF``      |
+| ``T8CODE_BUILD_DOCUMENTATION``           | Build the documentation                                               |   ``OFF``      |
+| ``T8CODE_BUILD_TPL_EXAMPLES``            | Build the examples from the third party libraries sc and p4est        |   ``OFF``      |
+| ``T8CODE_BUILD_TPL_TESTS``               | Build the test suites from the third party libraries sc and p4est     |   ``ON``       |
+| ``T8CODE_EXPORT_COMPILE_COMMANDS``       | Export the compile commands as .json (used by some IDEs)              |   ``OFF``      |
+| ``T8CODE_TEST_LEVEL``                    | How thoroughly/fast the test suite runs                               |   ``0``        |
+| ``T8CODE_CUSTOM_PARALLEL_TEST_COMMAND``  | Pass a custom test command to the parallel tests                      |``mpirun -np 4``|
+| ``T8CODE_CUSTOM_SERIAL_TEST_COMMAND``    | Build the test suites from the third party libraries sc and p4est     |   none         |
+
 
 ## Linking against t8code in your own CMake-based project
 
