@@ -14,7 +14,7 @@ breaking release of t8code. Till then the install instructions can be found [her
 
 ## Installing with CMake
 
-0. Clone the repository and fetch needed submodules:
+1. Clone the repository and fetch needed submodules:
 
 ```bash
 git clone git@github.com:DLR-AMR/t8code.git
@@ -23,7 +23,7 @@ git submodule init
 git submodule update
 ```
 
-1. Create a build directory
+2. Create a build directory
 CMake builds are done out-of-tree in a dedicated build directory. This is traditionally achieved by creating a ``build`` 
 directory at the root of the repository:
 ```bash
@@ -31,7 +31,7 @@ mkdir build
 cd build
 ```
 
-2. Optional: specify the C and C++ compilers
+2.5. Optional: specify the C and C++ compilers
 This step is not mandatory as CMake is usually able to infer this on its own, but we recommend exporting these variables 
 prior to invoking CMake:
 ```bash
