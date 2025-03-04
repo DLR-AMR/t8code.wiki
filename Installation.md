@@ -39,6 +39,11 @@ prior to invoking CMake:
 export CC="your favorite C compiler"
 export CXX="your favorite C++ compiler"
 ```
+If you are compiling with MPI it can also be helpful to directly set them to the MPI compilers:
+```bash
+export CC=mpicc
+export CXX=mpic++
+```
 
 3. Invoke CMake
 Configure your build of CMake, and generate the corresponding Makefile:
