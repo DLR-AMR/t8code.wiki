@@ -74,16 +74,17 @@ The two `0` parameters are flags that specify
 
 Let us now discuss the adaptation callback for our example in detail.
 
-The callback declaration looks like this (see also `t8_forest_adapt_t` in `t8_forest.h`):
+The callback declaration looks like this (see also `t8_forest_adapt_t` in `t8_forest_general.h`):
 ```C
 int                 t8_step3_adapt_callback (t8_forest_t forest,
                                              t8_forest_t forest_from,
                                              t8_locidx_t which_tree,
+                                             t8_eclass_t tree_class
                                              t8_locidx_t lelement_id,
-                                             t8_eclass_scheme_c * ts,
+                                             t8_eclass_scheme_c *scheme,
                                              const int is_family,
                                              const int num_elements,
-                                             t8_element_t * elements[]);
+                                             t8_element_t *elements[]);
 ```
 
 This function will be called for each element (or family) while the forest gets adapted.
@@ -93,20 +94,20 @@ Its parameters are
 | forest       | The new forest that is currently under construction                           |
 | forest_from  | The old forest that is to be adapted                                          |
 | which_tree   | Index of the current tree in `forest_from`                                    |
+| tree_class   | Element class of `which_tree`                                                 |
 | lelement_id  | Index of the current element in the elements of the current tree              |
-| ts           | The refinement scheme for this particular element shape                       |
+| scheme       | The refinement scheme for this particular element shape                       |
 | is_family    | 1, if the input are several elements that form a family. 0, if not.           |
 | num_elements | How many elements are currently considered (If >1 the is_family must be true) |
 | elements     | The elements that are currently considered for adaptation                     |
 
-To explain these a bit: A `forest` stores its elements in different arrays. One for each (process local) tree. Thus, in order to find an element we need the number of its tree and the index of it
-within this tree. These are `which_tree` and `lelement_id`.
+To explain these a bit: A `forest` stores its elements in different arrays. One for each (process local) tree. Thus, in order to find an element, we need the number of its tree and the index of it within this tree. These are `which_tree` and `lelement_id`.
 We have already seen `t8_scheme_cxx_t`, which specifies the refinement scheme. This stores for each
 element shape one member of type `t8_eclass_scheme_c` which provides the necessary functions
-for this element shape (i.e. triangle, tetrahedron, square, etc.). The `ts` parameter provides us with the scheme for the currently active element.
+for this element shape (i.e. triangle, tetrahedron, square, etc.). The element shape of the tree with number `which_tree` is stored in `tree_class`. The `scheme` parameter provides us with the scheme for the currently active element.
 We could for example use this to compute the element's level with
 ```C
-int level = ts->t8_element_level (element);
+int level = scheme->t8_element_level (element);
 ```
 
 We want to refine or coarsen an element depending on its distance from a given point.
