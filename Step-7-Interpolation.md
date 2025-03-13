@@ -66,7 +66,8 @@ To call this function, it has to be defined how to replace the cell elements of 
      t8_forest_replace (t8_forest_t forest_old,
                         t8_forest_t forest_new,
                         t8_locidx_t which_tree,
-                        t8_eclass_scheme_c *ts,
+                        const t8_eclass_t tree_class,
+                        const t8_scheme *scheme,
                         int refine,
                         int num_outgoing,
                         t8_locidx_t first_outgoing,
@@ -78,7 +79,8 @@ To call this function, it has to be defined how to replace the cell elements of 
 | forest_old | old (not adapted) forest |
 | forest_new | new (adapted) forest  |
 | which_tree | local tree_id in the old and new forests |
-| ts | element class scheme  |
+| tree_class | The element class of the local tree |
+| scheme | element class scheme  |
 | refine | == 0 : copy, == -1 : coarsen, == 1 : refine |
 | num_outgoing | number of elements of the old forest |
 | first_outgoing | index of the first element in the old forest  |
