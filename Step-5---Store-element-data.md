@@ -8,7 +8,7 @@ In the last tutorials we learned how to create a forest and adapt it. In [step 4
 
 ### Adapt, Partition, Balance, Ghost
 
-As announced in [step4 - order of execution](https://github.com/holke/t8code/wiki/Step-4---Partition,-Balance,-Ghost#order-of-execution), it is possible to mix the `t8_forest_set*` functions together as you wish (see `t8_forest.h`).
+As announced in [step4 - order of execution](https://github.com/holke/t8code/wiki/Step-4---Partition,-Balance,-Ghost#order-of-execution), it is possible to mix the `t8_forest_set*` functions together as you wish (see `t8_forest_general.h`).
 We can thus in one step adapt a forest, balance it, partition it and create a ghost layer with
 
 ```C++
@@ -47,7 +47,7 @@ struct t8_step5_data_per_element
   double              volume;
 };
 ```
-Since we have activated ghost layer, the required size is the number of local elements plus the number of ghost elements. A look into `t8_forest.h` shows, that there are two handy functions.
+Since we have activated ghost layer, the required size is the number of local elements plus the number of ghost elements. A look into `t8_forest_general.h` shows, that there are two handy functions.
 
 ```C++
 num_local_elements = t8_forest_get_local_num_elements (forest);
@@ -123,12 +123,12 @@ Despite writing user data, `t8_forest_vtk_write_file` also offers more control o
 | write_level      | If true, the refinement level is written for each element    |
 | write_element_id | If true, the global element id is written for each element   |
 | write_ghosts     | If true, each process additionally writes its ghost elements |
-| curved_flag      | If true, write the elements as curved element types          |
+| write_curved     | If true, write the elements as curved element types          |
 | do_not_use_API   | Do not use the VTK API, even if linked and available         |
 | num_data         | Number of user defined double valued data fields to write    |
 | data             | Array of `t8_vtk_data_field_t` of length `num_data`          |
 
-For more documentation take a look into `t8_forest.h`.
+For more documentation take a look into `t8_forest_io.h`.
 Note, you can store even more data to the `vtu` file. The number of user defined data fields is defined by the parameter `num_data`. For each user defined data field we need one `t8_vtk_data_field_t` variable. In our case, it is only one.
 
 ```C++
