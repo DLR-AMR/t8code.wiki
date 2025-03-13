@@ -12,7 +12,7 @@ new concept of accessing neighboring element data and doing computations with it
 ### Computing Finite Differences from Face Neighbor Stencils
 
 For many scientific and industrial applications the access to neighboring data of an element is a crucial feature every mesh library has to provide. The collection of the element's data and its neighbors is called a stencil. Stencils can be seen as a compact data structure which allows
-for convenient and performant finite difference computations yielding numerical approximations of gradients, curvatures, curls, etc. of a data field. An exemplary visualization of a 3x3 cross stencil is shown in the figure below. The uniform grid is divided into three parallelization zones with the already introduced ghost layers (cf. [step 5](https://github.com/DLR-AMR/t8code/wiki/Step-5---Store-element-data)) at their interfaces.
+for convenient and performant finite difference computations yielding numerical approximations of gradients, curvatures, curls, etc. of a data field. An exemplary visualization of a 3x3 cross stencil is shown in the figure below. The uniform grid is divided into three parallelization zones. The already introduced ghost layer (cf. [step 5](https://github.com/DLR-AMR/t8code/wiki/Step-5---Store-element-data)) of process 2 is visualized at the interface. Note that the visualization of the ghost layer is not completely correct, as the ghost layer should have a thickness of 1 (and some elements at corners can be left out).
 
 ![grafik](https://user-images.githubusercontent.com/10619309/215130819-29c92c61-9489-4ce3-b6bf-364a8467d3e8.png)
 
@@ -45,14 +45,14 @@ The gathering of the stencil data is described in the next section.
 ### Accessing Element Face Neighbors in t8code & Gathering the Data into a Stencil
 
 t8code provides an API function to access neighboring elements at a given face.
-The excerpt from `t8_forest.h` reads:
+The excerpt from `t8_forest_general.h` reads:
 ```C++
 /** Compute the leaf face neighbors of a forest.
  * \param [in]    forest  The forest. Must have a valid ghost layer.
  * \param [in]    ltreeid A local tree id.
  * \param [in]    leaf    A leaf in tree \a ltreeid of \a forest.
- * \param [out]   neighbor_leafs Unallocated on input. On output the neighbor
- *                        leafs are stored here.
+ * \param [out]   pneighbor_leaves Unallocated on input. On output the neighbor
+ *                        leaves are stored here.
  * \param [in]    face    The index of the face across which the face neighbors
  *                        are searched.
  * \param [out]   dual_face On output the face id's of the neighboring elements' faces.
