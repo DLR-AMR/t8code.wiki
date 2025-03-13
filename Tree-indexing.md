@@ -26,7 +26,7 @@ where ![T_pf](http://chart.apis.google.com/chart?cht=tx&chl=T_{pf}) is the numbe
 where ![T_pc](http://chart.apis.google.com/chart?cht=tx&chl=T_{pc}) 
  is the number of local coarse trees on this forest.
 
-We use the `t8_locidx_t` type to store local tree ids and often call variables storing them 'ltreeid', 'local_id' or similar.
+We use the `t8_locidx_t` type to store local tree ids and often call variables storing them `ltreeid`, `local_id` or similar.
 
 It is important to understand that even if both the coarse mesh and the forest are partitioned, their partitions may not be equal.
 Thus, the forest tree with local id `i` may not be the same as the coarse mesh tree with local id `i`.
@@ -66,7 +66,7 @@ In contrast to the local trees the ghost trees are not in a particular order.
 If local trees and ghosts are handled together in the same context, for example by a function that accepts both as input (such as `t8_forest_global_tree_id`), then the ghost id is added to 
 ![T_pf](http://chart.apis.google.com/chart?cht=tx&chl=T_{pf})
 (respectively ![T_pc](http://chart.apis.google.com/chart?cht=tx&chl=T_{pc})).
-For example if a process has 3 local trees and 2 ghosts and we want to know the global id of the second ghost tree (ghost index 1), we call t8_forest_global_tree_id with 4 as input parameter.
+For example if a process has 3 local trees and 2 ghosts and we want to know the global id of the second ghost tree (ghost index 1), we call `t8_forest_global_tree_id` with 4 as input parameter.
 
 You can query ![T_pf](http://chart.apis.google.com/chart?cht=tx&chl=T_{pf}) and ![T_pc](http://chart.apis.google.com/chart?cht=tx&chl=T_{pc}) with the functions `t8_forest_get_num_local_trees` and `t8_cmesh_get_num_local_trees`.
 
