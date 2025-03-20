@@ -178,9 +178,11 @@ to describe function parameters and `\return` to describe the return value.
 Do this even in `.c` and `.cxx` files that are not compiled with Doxygen.
 
 ```C++
-// Implements the integers identity function.
-// \param [in] x  The input value.
-// \return        The value \a x will be returned.
+/**
+ * Implements the integers identity function.
+ * \param [in] x  The input value.
+ * \return        The value \a x will be returned.
+/*
 int identity (int x) 
 {
   return x;
