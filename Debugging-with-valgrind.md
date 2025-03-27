@@ -14,7 +14,7 @@ triggered by ```sc_finalize()``` in your code. t8code checks if allocated memory
 
 [valgrind](https://valgrind.org/) is a tool to find and fix memory leaks and in general bugs in your memory management. A detailed documentation can be found [here](https://valgrind.org/docs/manual/index.html). This article gives a short introduction in how to find the most common memory bugs that occur while developing t8code. 
 
-For a first brief analysis of your memory management you can run your code with ```valgrind ./my_program```
+For a first brief analysis of your memory management you can run your code with ```valgrind ./my_program```.
 If your program does not have any memory leaks you should get an output like this:
 ```
 ==41686== LEAK SUMMARY:
@@ -24,6 +24,10 @@ If your program does not have any memory leaks you should get an output like thi
 ```
 
 If your program does have a memory leak, Valgrind will show non-zero numbers here. 
+
+There is also a script `scripts/check_valgrind.sh` which sets some additional useful Valgrind flags and parses the output. You can use it with any binary of your choice.
+
+Additionally, we have a CI job that runs a Valgrind check on all test binaries. This job currently only runs in the nightly as it runs quite a long time. 
 
 ## An example
 For a mock example we can use the tutorial step 1, where we put the line where the cmesh is destroyed in comments. 
