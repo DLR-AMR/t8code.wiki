@@ -1,3 +1,5 @@
+**As this is related to Autotools, this information is valid up to release v3.0.0 and will be deprecated with the next major release at the latest.**
+
 On this page we collect various options that you can pass to t8code's `configure` script.
 
 This list gives only the most used options, for a complete overview use
