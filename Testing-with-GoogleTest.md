@@ -50,7 +50,7 @@ However, the original GoogleTest is not designed for MPI parallel use. Hence, we
 This extension communicates the test result automatically among all processes in `MPI_COMM_WORLD`.
 Hence, if the test fails on one process it fails on all processes. This ensures that the failure is definitely reported.
 
-Additionally, the extension introduces the new `EXPECT_*_MPI` and `ASSERT_*_MPI` macros. These are MPI collective variants of `EXPECT_*` and `ASSERT_*. Thus, if the specific check fails on one process, then it fails on all processes.
+Additionally, the extension introduces the new `EXPECT_*_MPI` and `ASSERT_*_MPI` macros. These are MPI collective variants of `EXPECT_*` and `ASSERT_*`. Thus, if the specific check fails on one process, then it fails on all processes.
 
 **Whenever you need to ASSERT something and carry out parallel communication afterwards, you must use one of the ASSERT_*_MPI macros.**
 **Otherwise, the test could run in a deadlock.**
