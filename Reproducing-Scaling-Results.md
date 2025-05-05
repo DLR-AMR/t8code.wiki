@@ -10,6 +10,7 @@ A recommended call for the program is:
 `mpirun -np N ./t8_time_forest_partition -g -b -C 0.8 -x -0.4 -X -0.3 -l 4 -r 3 -O -o -T 0.05`
 
 This will build a 1 million element mesh, you can increase the `-l` value if that's to small and runs to quickly.
+Note: This requires that t8code is linked to OCC (OpenCascade). This can be circumvent by use -L instead of -O (not recommended). 
 
 ## Overview of the options:
 | Option | Description | recommendation |
