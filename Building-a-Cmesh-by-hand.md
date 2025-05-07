@@ -139,7 +139,7 @@ t8_cmesh_set_global_vertices_of_tree (cmesh, 1, [pointerToGlobalVertexIdsOfTreeO
 ...
 ```
 
-After the cmesh is committed you can retrieve the global vertex Ids via `t8_cmesh_get_global_vertices_of_tree` to get the global Ids of a single tree's vertices or via `t8_cmesh_get_vertex_to_tree_list` to get for each global vertex Id a list of all (tree,vertex) pairs that are connected to it.
+After the cmesh is committed you can retrieve the global vertex Ids via `t8_cmesh_get_global_vertices_of_tree` to get the global Ids of a single tree's vertices or via `t8_cmesh_get_vertex_to_tree_list` (currently WIP and not yet available) to get for each global vertex Id a list of all (tree,vertex) pairs that are connected to it.
 
 
 ### 7. Definition of the face neighbors between the different trees
