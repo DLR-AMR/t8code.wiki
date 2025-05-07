@@ -22,7 +22,7 @@
  >>> [Step 6   Computing stencils](https://github.com/DLR-AMR/t8code/wiki/Step-6-Computing-stencils)  
  >>> [Step 7   Interpolation](https://github.com/DLR-AMR/t8code/wiki/Step-7-Interpolation)  
 
- >>> [Build cmesh](https://github.com/DLR-AMR/t8code/wiki/Build-Cmesh)  
+ >>> [Building-a-Cmesh-by-hand](https://github.com/DLR-AMR/t8code/wiki/Building-a-Cmesh-by-hand.)  
  >>> [Search algorithm](https://github.com/DLR-AMR/t8code/wiki/Tutorial:-Search)  
  >>
  >> Features  
