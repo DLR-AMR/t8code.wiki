@@ -1,6 +1,8 @@
 # Build Cmesh
 
-In this tutorial we will learn how to create a user defined mesh.
+In this tutorial we will learn how to create a user defined cmesh by hand.
+This is suitable for small to medium sized cmeshes where you want to fully control all parameters.
+For beginners we recommend to not follow this route but to read a cmesh from file using `t8_cmesh_vtk_reader` (vor VTK files) or `t8_cmesh_from_msh_file` (for Gmsh created .msh files).
 
 You will find the code to this example in the `tutorials/general/t8_tutorial_build_cmesh*` files and it creates the executables `tutorials/general/t8_tutorial_build_cmesh`.
 
