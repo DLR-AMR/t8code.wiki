@@ -86,22 +86,22 @@ t8_cmesh_set_tree_class (cmesh, 1, T8_ECLASS_[TYPE]);
 t8_cmesh_set_tree_class (cmesh, x, T8_ECLASS_[TYPE]);
 ```
  
-### 5. Classification of the vertices for each tree
+### 5. Classification of the vertex coordinates for each tree
 Vertex IDs for the two two-dimensional trees:
 <p align="center">
 <img src="https://github.com/DLR-AMR/t8code/wiki/pictures/tutorials/Cmesh_IDs.png" height="400">
 </p>
 
-Each tree must be assigned its vertices. This is done using `t8_cmesh_set_tree_vertices`.
-It is not allowed to call this function after `t8_cmesh_commit`. The eclass of the tree has to be set before calling this function.
+Each tree can assign coordinates to its vertices. This is done using `t8_cmesh_set_tree_vertices`.
+It is not allowed to call this function after `t8_cmesh_commit`.
 
 | Parameter    | Description                                        |
 | ------------ | -------------------------------------------------- |
 | cmesh        | The cmesh to be updated.                           |
 | tree_id      | The global number of the tree.                     |
-| *vertices    | Information of all vertices of the tree            |
-| num_vertices | Number of the vertices (related to the tree_class) |
-
+| *vertices    | Array of 3 * num_vertices doubles storing the vertex coordinates. Can be overwritten or deleted after the function call. |
+| num_vertices | Number of the vertices of the tree (i.e. 3 for a triangle tree, 4 for a quad tree, ...). |
+ 
 ```C++
 // Vertices of the first tree
 t8_cmesh_set_tree_vertices (cmesh, 0, [pointerToVerticesOfTreeOne], [numberOfVerticesTreeOne]);
