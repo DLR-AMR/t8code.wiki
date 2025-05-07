@@ -105,18 +105,44 @@ It is not allowed to call this function after `t8_cmesh_commit`.
 | num_vertices | Number of the vertices of the tree (i.e. 3 for a triangle tree, 4 for a quad tree, ...). |
  
 ```C++
-// Vertices of the first tree
-t8_cmesh_set_tree_vertices (cmesh, 0, [pointerToVerticesOfTreeZero], [numberOfVerticesTreeZero]);
-// Vertices of the second tree
-t8_cmesh_set_tree_vertices (cmesh, 1, [pointerToVerticesOfTreeOne] , [numberOfVerticesTreeOne]);
+// Set vertex coordinates of tree 0
+t8_cmesh_set_tree_vertices (cmesh, 0, [pointerToVertexCoordinatesOfTreeZero], [numberOfVerticesTreeZero]);
+// Set vertex coordinates of tree 1
+t8_cmesh_set_tree_vertices (cmesh, 1, [pointerToVertexCoordinatesOfTreeOne] , [numberOfVerticesTreeOne]);
      .
      .
      .
-// Vertices of the last tree
-t8_cmesh_set_tree_vertices (cmesh, x, [pointerToVerticesOfTree(x)] , [numberOfVerticesTree(x)]);
+// Set vertex coordinates of tree x
+t8_cmesh_set_tree_vertices (cmesh, x, [pointerToVertexCoordinatesOfTree(x)] , [numberOfVerticesTree(x)]);
 ```
 
-### 6. Definition of the face neighbors between the different trees
+After the cmesh was committed you can retrieve the coordinates by calling `double *t8_cmesh_get_tree_vertices (t8_cmesh_t cmesh, t8_locidx_t ltreeid)`.
+
+### 6. Definition of global vertex Ids
+Since https://github.com/DLR-AMR/t8code/pull/960 (t8code version 4.0.0) it is possible to assign global vertex Ids to the tree vertices.
+That is, if two trees are connected to each other via two of their vertices, this vertex becomes a single global vertex with a unique Id.
+These Ids have to be set manually using `t8_cmesh_set_global_vertices_of_tree`.
+It is not allowed to call this function after `t8_cmesh_commit`.
+
+| Parameter   | Description                                            |
+| ----------- | ------------------------------------------------------ |
+| cmesh       | The cmesh to be updated.                               |
+| tree        | The gobale tree id of a tree in the cmesh              |
+| global_tree_vertices | An array of num_vertices many integers specifying the global vertex Ids of the tree's local vertices. |
+| num_vertices | The number of (local) vertices of the tree (i.e. 3 for a triangle, 4 for a quad). |
+
+```C++
+// Set the global vertex Ids of tree 0
+t8_cmesh_set_global_vertices_of_tree (cmesh, 0, [pointerToGlobalVertexIdsOfTreeZero], [numberOfVerticesTreeZero]);
+// Set the global vertex Ids of tree 1
+t8_cmesh_set_global_vertices_of_tree (cmesh, 1, [pointerToGlobalVertexIdsOfTreeOne], [numberOfVerticesTreeOne]);
+...
+```
+
+After the cmesh is committed you can retrieve the global vertex Ids via `t8_cmesh_get_global_vertices_of_tree` to get the global Ids of a single tree's vertices or via `t8_cmesh_get_vertex_to_tree_list` to get for each global vertex Id a list of all (tree,vertex) pairs that are connected to it.
+
+
+### 7. Definition of the face neighbors between the different trees
 Edge IDs for the corresponding to the vertices can be seen in the previous figure (f_i).
 In this step all connections (face neighbors) between the different trees are set using `t8_cmesh_set_join`.
 
@@ -145,7 +171,7 @@ t8_cmesh_set_join (cmesh, [treeId1], [treeId2], [faceIdInTree1], [faceIdInTree2]
 t8_cmesh_set_join (cmesh, [treeId1], [treeId2], [faceIdInTree1], [faceIdInTree2], [orientation]);
 ```
    
-### 7. Commit the mesh
+### 8. Commit the mesh
 The last step of creating a user defined mesh is committing the mesh using `t8_cmesh_commit`.
 
 ## 2D Example
