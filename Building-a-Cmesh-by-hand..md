@@ -106,14 +106,14 @@ It is not allowed to call this function after `t8_cmesh_commit`.
  
 ```C++
 // Vertices of the first tree
-t8_cmesh_set_tree_vertices (cmesh, 0, [pointerToVerticesOfTreeOne], [numberOfVerticesTreeOne]);
+t8_cmesh_set_tree_vertices (cmesh, 0, [pointerToVerticesOfTreeZero], [numberOfVerticesTreeZero]);
 // Vertices of the second tree
-t8_cmesh_set_tree_vertices (cmesh, 1, [pointerToVerticesOfTreeTwo] , [numberOfVerticesTreeTwo]);
+t8_cmesh_set_tree_vertices (cmesh, 1, [pointerToVerticesOfTreeOne] , [numberOfVerticesTreeOne]);
      .
      .
      .
 // Vertices of the last tree
-t8_cmesh_set_tree_vertices (cmesh, x, [pointerToVerticesOfTree(x+1)] , [numberOfVerticesTree(x+1)]);
+t8_cmesh_set_tree_vertices (cmesh, x, [pointerToVerticesOfTree(x)] , [numberOfVerticesTree(x)]);
 ```
 
 ### 6. Definition of the face neighbors between the different trees
