@@ -25,7 +25,7 @@ If your program does not have any memory leaks you should get an output like thi
 
 If your program does have a memory leak, Valgrind will show non-zero numbers here. 
 
-There is also a script `scripts/check_valgrind.sh` which sets some additional useful Valgrind flags and parses the output. You can use it with any binary of your choice.
+**There is also a script `scripts/check_valgrind.sh` which sets some additional useful Valgrind flags and parses the output. You can use it with any binary of your choice.**
 
 Additionally, we have a CI job that runs a Valgrind check on all test binaries. This job currently only runs in the nightly as it runs quite a long time. 
 
