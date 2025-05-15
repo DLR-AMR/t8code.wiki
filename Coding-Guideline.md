@@ -18,7 +18,7 @@ If you plan a large contribution we encourage you to contact us beforehand by cr
 ### Pull requests
 
 We welcome all contributions to our library.
-For a successful contribution to `t8code` we ask you to open up a draft pull request ([Draft PR](https://github.blog/2019-02-14-introducing-draft-pull-requests/)) into https://github.com/DLR-AMR/t8code/ as soon as you start implementing. 
+For a successful contribution to `t8code` we ask you to open up a draft pull request ([Draft PR](https://github.blog/2019-02-14-introducing-draft-pull-requests/)) into https://github.com/DLR-AMR/t8code/ as soon as you start implementing. If you already have a suitable reviewer in mind, integrate him or her into the development process as early as possible.
 That way we can give you tips and discuss your implementation while you are working on it and hopefully avoid big changes in your code after a lot of work has already been done. 
 
 Typically, the workload of the review process grows disproportionately with the size of the PR. To avoid big PRs, it is good practice to separate your work into multiple smaller PRs. For example, you can post a first PR for new interface/function declarations and a second PR for implementations (which you may again split into smaller PRs). 
@@ -76,10 +76,10 @@ If there are false positives it may be useful to add them to our list of excepti
 ### Git indentation and spell checking workflow
 
 We provide a git hook that automatically prevents you from committing unindented files or files with typos.
-You should install this commit hook by copying it to the `.git/hooks` directory.
+You should install this commit hook by linking it to the `.git/hooks` directory. (By linking rather than copying, you are sure to always use the latest version of the commit hook.) You can create a symbolic link like this:
 
 ```bash
-$ cp ./scripts/pre-commit .git/hooks
+$ ln -sr ./scripts/pre-commit .git/hooks/.
 ```
 
 If you now try to commit an unindented file, you will get a message such as this one:
