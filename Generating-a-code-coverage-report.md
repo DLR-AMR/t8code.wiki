@@ -12,7 +12,7 @@ cmake -DCMAKE_BUILD_TYPE=Debug -DT8CODE_CODE_COVERAGE=ON -DT8CODE_TEST_LEVEL=1 .
 ```
 cmake -- build .
 ```
-3. **You have to have lcov installed for this step.** (On the Teamserver you may load the module lcov/lcov-1.15/lcov-1.15-gcc-9.4.0-eeschdm).
+3. **You have to have lcov installed for this step.** (On the DLR internal Teamserver you may load the module lcov/lcov-1.15/lcov-1.15-gcc-9.4.0-eeschdm).
 
 To generate the coverage report, use 
 ```
