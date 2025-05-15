@@ -1,4 +1,4 @@
-Currently, a code coverage report is generated only for the main branch during the nightly and deployed to Codecov.
+Currently, a code coverage report is generated only for the main branch during the nightly CI-run and deployed to Codecov.
 The current report can be found [here](https://codecov.io/gh/dlr-amr/t8code). 
 Additionally, a PR is removed from the merge queue if the code coverage would decrease due to the PR. 
 
