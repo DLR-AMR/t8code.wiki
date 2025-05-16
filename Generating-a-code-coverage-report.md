@@ -11,7 +11,7 @@ cmake -DCMAKE_BUILD_TYPE=Debug -DT8CODE_CODE_COVERAGE=ON -DT8CODE_TEST_LEVEL=1 .
 ```
 3. Perform the build step as usual, e.g., with 
 ```
-cmake -- build .
+cmake --build .
 ```
 4. To generate the coverage report, use 
 ```
