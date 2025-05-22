@@ -1,6 +1,6 @@
 ## Contribution Workflow
-The team of main-developers of t8code and contributors to t8code is getting bigger and we needed an improved workflow to manage all of our contributions.
-With the latest version of t8code, we decided to use github project boards to have a good track of our development. Having a look at [t8code's Issue Landing page](https://github.com/orgs/DLR-AMR/projects/13), you will find the state of all issues concerning t8code. If you have a good solution for an issue that has the state "ToDo" / is in the "ToDo"-column, feel free to assign yourself and work on it. It is highly appreciated. In the future we will have specialized Project-boards, where issues to a certain topic are summarized. But at first, all issues will occur on t8code's Issue Landing page.
+We use a GitHub project board to track contributions with Issues. This means every Pull Request must be linked to an Issue, which will be automatically closed when the PR is merged.
+Having a look at [t8code's Issue Landing page](https://github.com/orgs/DLR-AMR/projects/13), you will find the state of all issues concerning t8code. If you have a good solution for an issue that has the state "ToDo" / is in the "ToDo"-column, feel free to assign yourself and work on it. It is highly appreciated. In the future we will have specialized Project-boards, where issues to a certain topic are summarized. But at first, all issues will occur on t8code's Issue Landing page.
 
 ## Workflow
 We tried to minimize the additional overhead for you as much as possible. Nearly all of the steps that an issue will do on the project board are automated. An issue should have the following life-cycle:
@@ -29,8 +29,12 @@ Use the label "Follow-up PR" to mark it as a piece of your contribution. Use the
 
 ## Review Process
 
-As soon as one of the development team has been assigned responsible for your PR the review process starts. Some improvements will be suggested by our [indentation](https://github.com/DLR-AMR/t8code/wiki/Coding-Guideline#indentation) and [spell-checking](https://github.com/DLR-AMR/t8code/wiki/Coding-Guideline#spell-checking) workflow, some by us and maybe we want to further discuss a detail of your contribution. 
+As soon as one of the development team has been assigned responsible for your PR the review process starts. Some improvements will be suggested by our [indentation](https://github.com/DLR-AMR/t8code/wiki/Coding-Guideline#indentation), [spell-checking](https://github.com/DLR-AMR/t8code/wiki/Coding-Guideline#spell-checking) and [macro-check](https://github.com/DLR-AMR/t8code/wiki/Coding-Guideline#Compiler-Macros-to-activate-or-deactivate-sections-on-compiler-flags) workflow, some by us and maybe we want to further discuss a detail of your contribution. 
 
 After the first remarks have been made you will be assigned again to the PR and you can respond to all comments and suggestions. When you are done please remove yourself as an assignee and assign the reviewer again, so that they will be notified again.
 
 We hope to ensure an efficient review process that way.
+
+### Licensing
+
+Contributors are required to put their contributions under the FreeBSD license. To do so, add a file `doc/author_NAME.txt` with the content "I place my contributions to t8code under the FreeBSD license. FIRSTNAME LASTNAME \<EMAIL\>"
