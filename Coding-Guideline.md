@@ -277,7 +277,7 @@ Debugging mode is not performance critical and you can use it for expensive chec
 
 Note, however, that these will not be executed in release mode (without `--enable-debug`), so it should only be used for code that is not required for the successful operation of t8code.
 
-## Compiler Macros to activate/deactivate sections on compiler flags
+## Compiler Macros to activate or deactivate sections on compiler flags
 
 Certain parts of t8code are only compiled when a specific compiler flag has been set, for example sections to write debug-output are only used if the flag `T8_ENABLE_DEBUG` is set.
 Compiler Macros enabling/disabling sections of the code should always start with `T8_ENABLE_`. 
