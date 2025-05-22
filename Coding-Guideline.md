@@ -226,6 +226,13 @@ For compiler macros, we use SCREAMING_SNAKE_CASE with all uppercase letters:
 T8_MACRO_NAME
 ```
 
+### Data types and classes
+
+Data types and classes should adhere to the above naming conventions.
+
+Their names should **not** end in `_t` since it is reserved for the POSIX standard.
+t8code used the `_t` naming convention in the past and a lot of legacy code still uses it, but we refrain from further usage.
+
 ### Loop variables
 
 As all variables loop variables should get an explanatory name.
