@@ -3,39 +3,13 @@
 These guidelines should be followed by any t8code developer or contributor.
 Please also see the other articles in the developer guidelines:
 
+> [Contribution Workflow](https://github.com/DLR-AMR/t8code/wiki/Contribution-workflow)  
 > [Tips](https://github.com/DLR-AMR/t8code/wiki/Tips)  
 > [Debugging with gdb](https://github.com/DLR-AMR/t8code/wiki/Debugging-with-gdb)  
 > [Debugging with valgrind](https://github.com/DLR-AMR/t8code/wiki/Debugging-with-valgrind)  
 > [Test driven development](https://github.com/DLR-AMR/t8code/wiki/Test-driven-development)  
 > [Testing with GoogleTest](https://github.com/DLR-AMR/t8code/wiki/Testing-with-GoogleTest)  
 
-## Contributing
-
-### General info
-
-If you plan a large contribution we encourage you to contact us beforehand by creating a new "Feature request" issue and discussing the implementation with us. This way we can guarantee a quick code review process.
-
-### Pull requests
-
-We welcome all contributions to our library.
-For a successful contribution to `t8code` we ask you to open up a draft pull request ([Draft PR](https://github.blog/2019-02-14-introducing-draft-pull-requests/)) into https://github.com/DLR-AMR/t8code/ as soon as you start implementing. If you already have a suitable reviewer in mind, integrate him or her into the development process as early as possible.
-That way we can give you tips and discuss your implementation while you are working on it and hopefully avoid big changes in your code after a lot of work has already been done. 
-
-Typically, the workload of the review process grows disproportionately with the size of the PR. To avoid big PRs, it is good practice to separate your work into multiple smaller PRs. For example, you can post a first PR for new interface/function declarations and a second PR for implementations (which you may again split into smaller PRs). 
-
-Use the label "Follow-up PR" to mark it as a piece of your contribution. Use the same name of your branches and an increasing number to show that the PRs are related (for example: "`my_new_feature [2/n]`" for the second PR of `n` for a new feature).
-
-### Review Process
-
-As soon as one of the development team has been assigned responsible for your PR the review process starts. Some improvements will be suggested by our [indentation](https://github.com/DLR-AMR/t8code/wiki/Coding-Guideline#indentation) and [spell-checking](https://github.com/DLR-AMR/t8code/wiki/Coding-Guideline#spell-checking) workflow, some by us and maybe we want to further discuss a detail of your contribution. 
-
-After the first remarks have been made you will be assigned again to the PR and you can respond to all comments and suggestions. When you are done please remove yourself as an assignee and assign the reviewer again, so that they will be notified again.
-
-We hope to ensure an efficient review process that way.
-
-### Licensing
-
-Contributors are required to put their contributions under the FreeBSD license. To do so, add a file `doc/author_NAME.txt` with the content "I place my contributions to t8code under the FreeBSD license. FIRSTNAME LASTNAME \<EMAIL\>"
 
 ## Indentation
 
