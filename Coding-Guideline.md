@@ -7,6 +7,7 @@ Please also see the other articles in the developer guidelines:
 > [Tips](https://github.com/DLR-AMR/t8code/wiki/Tips)  
 > [Debugging with gdb](https://github.com/DLR-AMR/t8code/wiki/Debugging-with-gdb)  
 > [Debugging with valgrind](https://github.com/DLR-AMR/t8code/wiki/Debugging-with-valgrind)  
+> [Generating a code coverage report](https://github.com/DLR-AMR/t8code/wiki/Generating-a-code-coverage-report)  
 > [Test driven development](https://github.com/DLR-AMR/t8code/wiki/Test-driven-development)  
 > [Testing with GoogleTest](https://github.com/DLR-AMR/t8code/wiki/Testing-with-GoogleTest)  
 
