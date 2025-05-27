@@ -227,6 +227,14 @@ For compiler macros, we use SCREAMING_SNAKE_CASE with all uppercase letters:
 T8_MACRO_NAME
 ```
 
+### Elements and Leaf Elements
+
+To increase code readability and avoid misunderstandings, the names of all functions (and variables) operating on forest elements should explicitly state whether it is referring to either:
+ 1. Only the `leaf_elements` of the forest, i.e., the elements present in the current forest mesh.
+ 2. More generally to all `elements` of the forest, i.e., including those that are part of the refinment tree but not of the mesh.
+
+For example, `t8_forest_get_global_num_leaf_elements` returns the global number of leaves in the forest, while `t8_forest_element_find_owner` determines the owner process of any (leaf or no-leaf) element.
+
 ### Data types and classes
 
 Data types and classes should adhere to the above naming conventions.
