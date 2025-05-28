@@ -5,13 +5,13 @@ To effectively reproduce scaling results for our core functionality, we recommen
 In this example we build a mesh geometry, uniformly refine it to a given level l, and then adaptively refine a band of elements, we move this band through the mesh over several time steps.
 This example measures `Adapt` `Partition` `Ghost` and `Balance`, so all of our critical core algorithms.
 
-A recommended call for the program is:
+A recommended call for the execution is:
 
 `mpirun -np N ./t8_time_forest_partition -g -b -C 0.8 -x -0.4 -X -0.3 -l 4 -r 3 -O -o -T 0.05`
 
 This will build a 1 million element mesh, you can increase the `-l` value if that's to small and runs to quickly.
 
-Note: This requires that t8code is linked to OCC (OpenCascade). This can be circumvent by use -L instead of -O (not recommended). 
+Note: This call requires that t8code is linked to OCC (OpenCascade). This can be circumvent by use -L instead of -O (not recommended). 
 
 ## Overview of the options:
 | Option | Description | recommendation |
