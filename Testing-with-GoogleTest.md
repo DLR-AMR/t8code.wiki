@@ -32,7 +32,7 @@ Choose the most fitting check for your test. Use `ASSERT_TRUE`, `ASSERT_FALSE`, 
 ## Customized Assertions for t8code
 In many test we check the equality for two elements. We implemented a customized EXPECT/ASSERT for that case. It also handles the printing of the elements (coordinates, level, ...). If you want to check if two elements are equal use `EXPECT_ELEM_EQ`. 
 To use this function in your test you have to include the header `test/t8_gtest_custom_assertion.hxx` in your testfile.
-If you find another case, where a customized assertion can be benefitial, have a look at [Advanced Google Test](https://google.github.io/googletest/advanced.html) and [Pretty formatted Google Test Assertions](https://google.github.io/googletest/reference/assertions.html#EXPECT_PRED_FORMAT) to contribute your customized assertion. 
+If you find another case, where a customized assertion can be beneficial, have a look at [Advanced Google Test](https://google.github.io/googletest/advanced.html) and [Pretty formatted Google Test Assertions](https://google.github.io/googletest/reference/assertions.html#EXPECT_PRED_FORMAT) to contribute your customized assertion. 
 
 ## Failure message
 If a test fails we would like to know more about the reason for aborting. A failure message, which is connected with an assertion (or expectation) by using `<< “my_string”` throws an information message if the test fails at this point. 
@@ -40,6 +40,11 @@ If a test fails we would like to know more about the reason for aborting. A fail
 ASSERT_TRUE(t8_cmesh_is_commited(cmesh)) << "Cmesh commit failed.";
 ASSERT_EQ(dual_face, checkface) << “Wrong dual face. Expected “ << checkface << “ got ” << dual_face;
 ```
+
+## Custom allocations for testsuite
+To distinguish if a memory balance error arises from the the test itself or from t8code, there are two types of allocations.
+`T8_ALLOC` and `T8_FREE` are used for t8code, while `T8_TESTSUITE_ALLOC` and `T8_TESTSUITE_FREE` should be used in tests.
+An exception is when t8code provides data and gives ownership of the data to the user. In this case `T8_FREE` has to be used in the test, since t8code used `T8_ALLOC` for this memory.
 
 ## MPI extensions of Google Test
 
