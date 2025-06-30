@@ -11,7 +11,6 @@
 
 </details>
 
-
 <details>
 <summary><h3>Tutorials</h3></summary>
 
@@ -54,7 +53,6 @@
 
 </details>
 
-
 <details>
 <summary><h3>Developer's Guide</h3></summary>
 
@@ -69,7 +67,6 @@
 > [Writing C interface code](https://github.com/DLR-AMR/t8code/wiki/Writing-C-interface-code) 
 
 </summary>
-
 
 <details>
 <summary><h3>Updates</h3></summary>
