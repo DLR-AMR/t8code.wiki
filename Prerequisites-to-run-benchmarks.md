@@ -18,5 +18,6 @@ To compile a benchmark, run:
 ```bash
 make <benchmark_program>
 Example : make t8_time_forest_partition
+
 Ensure that the build system (CMake) includes the benchmark directory during compilation to make all benchmarks available.
 
