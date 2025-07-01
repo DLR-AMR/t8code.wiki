@@ -41,6 +41,7 @@
 > [t8_time_forest_partition](https://github.com/DLR-AMR/t8code/wiki/t8_time_forest_partition.cxx)  
 > [t8_time_fractal](https://github.com/DLR-AMR/t8code/wiki/t8_time_fractal.cxx)  
 > [t8_time_new_refine](https://github.com/DLR-AMR/t8code/wiki/t8_time_new_refine.c)  
+> [t8_time_partition](https://github.com/DLR-AMR/t8code/wiki/t8_time_partition)
 
 </details>
 
