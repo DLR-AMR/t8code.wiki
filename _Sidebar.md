@@ -35,9 +35,9 @@
 </details>
 
 <details>
-<summary><h3>Benchmarks</h3></summary>
+<summary><strong>Benchmarks</strong></summary>
 
- > [Prerequisites & Compilation](https://github.com/DLR-AMR/t8code/wiki/Prerequisites-to-run-benchmarks)
+> [Prerequisites & Compilation](https://github.com/DLR-AMR/t8code/wiki/Prerequisites-to-run-benchmarks)
 
 </details>
 
