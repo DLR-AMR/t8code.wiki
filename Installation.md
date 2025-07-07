@@ -94,7 +94,7 @@ On top of the standard CMake options, we provide the following build options:
 | ``T8CODE_BUILD_TPL_EXAMPLES``            | Build the examples from the third party libraries sc and p4est        |   ``OFF``      |
 | ``T8CODE_BUILD_TPL_TESTS``               | Build the test suites from the third party libraries sc and p4est     |   ``OFF``       |
 | ``T8CODE_EXPORT_COMPILE_COMMANDS``       | Export the compile commands as .json (used by some IDEs)              |   ``OFF``      |
-| ``T8CODE_TEST_LEVEL``                    | How thoroughly/fast the test suite runs                               |   ``0``        |
+| ``T8CODE_TEST_LEVEL``                    | How thoroughly/fast the test suite runs                               |   ``T8_TEST_LEVEL_FULL``        |
 | ``T8CODE_CUSTOM_PARALLEL_TEST_COMMAND``  | Pass a custom test command to the parallel tests                      |``mpirun -np 4``|
 | ``T8CODE_CUSTOM_SERIAL_TEST_COMMAND``    | Build the test suites from the third party libraries sc and p4est     |   none         |
 
