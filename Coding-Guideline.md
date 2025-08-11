@@ -157,7 +157,7 @@ Do this even in `.c` and `.cxx` files that are not compiled with Doxygen.
  * Implements the integers identity function.
  * \param [in] x  The input value.
  * \return        The value \a x will be returned.
-/*
+ */
 int identity (int x) 
 {
   return x;
