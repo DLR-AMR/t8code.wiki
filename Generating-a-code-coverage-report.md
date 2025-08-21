@@ -2,7 +2,7 @@ The current report for the main branch can be found [here](https://codecov.io/gh
 
 One can generate a code coverage report locally to determine if the current changes reduce the code coverage. 
 You can follow these steps:
-1. Make sure that lcov is installed. (On the DLR internal Teamserver you may load the module lcov/lcov-1.15/lcov-1.15-gcc-9.4.0-eeschdm).
+1. Make sure that lcov is installed.
 2. Configure in Debug mode and with the test coverage option enabled. If you want to compare the result to the coverage report on github, you should set the test level to 1. You can execute the following command in the build folder:  
 ```
 cmake -DCMAKE_BUILD_TYPE=Debug -DT8CODE_CODE_COVERAGE=ON -DT8CODE_TEST_LEVEL=1 ..
