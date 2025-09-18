@@ -5,7 +5,7 @@ You can follow these steps:
 1. Make sure that lcov is installed.
 2. Configure in Debug mode and with the test coverage option enabled. If you want to compare the result to the coverage report on github, you should set the test level to 1. You can execute the following command in the build folder:  
 ```
-cmake -DCMAKE_BUILD_TYPE=Debug -DT8CODE_CODE_COVERAGE=ON -DT8CODE_TEST_LEVEL=1 ..
+cmake -DCMAKE_BUILD_TYPE=Debug -DT8CODE_CODE_COVERAGE=ON -DT8CODE_TEST_LEVEL=T8_TEST_LEVEL_FULL ..
 ```
 3. Perform the build step as usual, e.g., with 
 ```
