@@ -17,4 +17,6 @@ cmake --build . --target coverage
 ``` 
 This step can take a few minutes, depending on the test level.
 
+*Attention:* If you face some mismatch errors, add the flag `--ignore-errors mismatch` to the `LCOV_ARGS` list at the bottom of the file `CodeCoverage.cmake`. This error is dependent on the gcov version you used. 
+
 5. Find the html coverage report `index.html` in the folder `coverage` in the `build` directory.
