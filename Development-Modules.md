@@ -35,7 +35,7 @@ The following is a list of all modules that we currently defined in t8code.
 | Forest | All forest functionalities that are not covered by individual module | tbd. |
 | Benchmarks | The benchmarks in [benchmarks](https://github.com/DLR-AMR/t8code/tree/6c74bfa006984b1813fc44ef9c4fe7f6a760075c/benchmarks) | tbd. |
 | C Interface | The interface to the C programming language | tbd. |
-| CAD | All CAD related functions | Sandro Elsweijer |
+| CAD | All CAD related functions | @sandro-elsweijer |
 | CI  | Our CI system, including local scripts and github and other settings  | tbd. |
 | Documentation | The documentation system | tbd. |
 | Eclass and Shape | The eclass and element shape implementations (Two separate systems). | tbd. |
