@@ -44,7 +44,7 @@ The following is a list of all modules that we currently defined in t8code.
 | Geometries | Geometry handling. | [@sandro-elsweijer](https://github.com/sandro-elsweijer) |
 | Ghost | Ghost handling | tbd. ([@sandro-elsweijer](https://github.com/sandro-elsweijer)?) |
 | Julia Interface | The interface to the Julia programming language, see https://github.com/DLR-AMR/T8code.jl | tbd. |
-| Mesh handle | The mesh interface | (@lenaploetzke)[https://github.com/lenaploetzke] |
+| Mesh handle | The mesh interface | [@lenaploetzke](https://github.com/lenaploetzke) |
 | Mesh reader | Gmsh reader input | tbd. |
 | Netcdf Output | Output to netcdf files | tbd. ([@Niklas997](https://github.com/Niklas997)?) |
 | Python Interface | The interface to the Python programming language | tbd. |
