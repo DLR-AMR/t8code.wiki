@@ -56,4 +56,4 @@ The following is a list of all modules that we currently defined in t8code.
 | Test system | Our test system, helper files for tests, etc. | tbd. |
 | Tutorials | The tutorials in https://github.com/DLR-AMR/t8code/tree/c6ce49798b8c52573212ab04b0d80914208f5158/tutorials and in the Wiki | tbd. |
 | Vertex Connectivity | The cmesh vertex connectivity module | tbd. |
-| VTK Input/Output | Vtk writer and reader | [Davknapp](https://github.com/Davknapp) |
+| VTK Input/Output | Vtk writer and reader | [@Davknapp](https://github.com/Davknapp) |
