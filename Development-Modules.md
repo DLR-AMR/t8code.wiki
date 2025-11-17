@@ -34,10 +34,26 @@ The following is a list of all modules that we currently defined in t8code.
 | Cmesh  | All cmesh functionalities that are not covered by individual modules | tbd. |
 | Forest | All forest functionalities that are not covered by individual module | tbd. |
 | Benchmarks | The benchmarks in [benchmarks](https://github.com/DLR-AMR/t8code/tree/6c74bfa006984b1813fc44ef9c4fe7f6a760075c/benchmarks) | tbd. |
-| C Interface | The interface to C | tbd. |
+| C Interface | The interface to the C programming language | tbd. |
 | CAD | All CAD related functions | Sandro Elsweijer |
 | CI  | Our CI system, including local scripts and github and other settings  | tbd. |
 | Documentation | The documentation system | tbd. |
 | Eclass and Shape | The eclass and element shape implementations (Two separate systems). | tbd. |
 | Example | The examples from the https://github.com/DLR-AMR/t8code/tree/c6ce49798b8c52573212ab04b0d80914208f5158/example folder. | tbd. |
-
+| Fortran Interface | The interface to the Fortran programming language | tbd. |
+| Geometries | Geometry handling. | Sandro Elsweijer |
+| Ghost | Ghost handling | tbd. (Sandro?) |
+| Julia Interface | The interface to the Julia programming language, see https://github.com/DLR-AMR/T8code.jl | tbd. |
+| Mesh handle | The mesh interface | Lena Plötzke |
+| Mesh reader | Gmsh reader input | tbd. |
+| Netcdf Output | Output to netcdf files | tbd. (Niklas?) |
+| Python Interface | The interface to the Python programming language | tbd. |
+| Schemes | The scheme CRTP class and its implementations | tbd. |
+| Save and load | Cmesh and forest storing and loading for checkpointing | tbd. |
+| Search | The forest search routing | tbd. |
+| data containers | All data containers and handlers, see https://github.com/DLR-AMR/t8code/tree/c6ce49798b8c52573212ab04b0d80914208f5158/src/t8_data |tbd. |
+| types | The strong  types in t8code | tbd. |
+| Test system | Our test system, helper files for tests, etc. | tbd. |
+| Tutorials | The tutorials in https://github.com/DLR-AMR/t8code/tree/c6ce49798b8c52573212ab04b0d80914208f5158/tutorials and in the Wiki | tbd. |
+| Vertex Connectivity | The cmesh vertex connectivity module | tbd. |
+| VTK Input/Output | Vtk writer and reader | David Knapp |
