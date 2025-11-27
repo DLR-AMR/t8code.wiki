@@ -11,7 +11,7 @@ breaking release of t8code. Till then the install instructions can be found [her
 - CMake (>v3.16)
 - make
 - A CPP Compiler supporting C++20
-- MPI (MPI support for t8code is enabled by default. Disable this option if linking against MPI is not required.)
+- MPI (>=v3.0) (MPI support for t8code is enabled by default. Disable this option if linking against MPI is not required.)
 
 ## Installing with CMake
 
