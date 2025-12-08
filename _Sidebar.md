@@ -79,6 +79,7 @@
 <details>
 <summary><h3>Updates</h3></summary>
 
+> [v4.0.0](https://github.com/DLR-AMR/t8code/wiki/NEWS-v4.0.0)
 > [v4.0.0-RC1](https://github.com/DLR-AMR/t8code/wiki/Update-4.0.0%E2%80%90RC1)
 
 </summary>
