@@ -362,6 +362,14 @@ for (iface = 0; iface < 3; ++iface)
 
 * Avoid using non-standard datatypes like, for example, `uint`. Stick to the common identifiers like `int`, `uint32_t`, `double`, `size_t`, etc.
 
+### `struct` instead of `class`
+
+
+We decided to use `struct` instead of `class` throughout the entire codebase.
+We have some `C` code that is referring to our `C++` classes via pointers. This is only possible when these classes are declared as `struct`, since `C` does not know about `class`.
+In order to prevent mixing styles, we decided to use `struct` everywhere.
+Please keep in mind to use the `private` `protected` `public` keywords within your struct appropriately.
+
 ## Application Programming Interface (API)
 
 In `t8code` we have internal APIs and public APIs. In general, most
