@@ -76,7 +76,6 @@ On top of the standard CMake options, we provide the following build options:
 | ``T8CODE_ENABLE_MPI``                    | Enable / disable MPI support                                          |   ``ON``       |
 | ``T8CODE_ENABLE_VTK``                    | Enable / disable VTK support                                          |   ``OFF``      |
 | ``T8CODE_ENABLE_OCC``                    | Enable / disable OpenCASCADE support                                  |   ``OFF``      |
-| ``T8CODE_ENABLE_NETCDF``                 | Enable / disable netCDF support                                       |   ``OFF``      |
 | ``T8CODE_BUILD_AS_SHARED_LIBRARY``       | Install as a dynamic library (``.so``) / as a static library (``.a``) |   ``ON``       |
 | ``T8CODE_BUILD_WALL``                    | Compile t8code with `-Wall` as done in the GitHub CI             |   ``OFF``      |
 | ``T8CODE_BUILD_PEDANTIC``               | Compile t8code with `-pedantic` as done in the GitHub CI             |   ``OFF``      |
