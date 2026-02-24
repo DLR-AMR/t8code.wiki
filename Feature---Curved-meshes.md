@@ -7,7 +7,7 @@ You will find the code to this example in the `tutorials/feature/t8_features_cur
 ### Requirements
 
 To use this feature, we have to fulfill some requirements:  
-1. `t8code` has to be linked to [`OpenCASCADE`](https://dev.opencascade.org/doc/overview/html/index.html). This is done via the CMAKE option `-DT8CODE_ENABLE_OCC=ON`.  
+1. `t8code` has to be linked to [`OpenCASCADE`](https://dev.opencascade.org/doc/overview/html/index.html). This is done via the CMake option `-DT8CODE_ENABLE_OCC=ON`.  
 2. The used mesh has to be written in the [`Gmsh`'s `.msh` 4.X format](https://gmsh.info/doc/texinfo/gmsh.html#MSH-file-format). Moreover, the parametric export option from `Gmsh` has to be enabled.  
 3. The CAD file has to be written in [`OpenCASCADE`'s `.brep` format](https://dev.opencascade.org/doc/overview/html/specification__brep_format.html).
 4. The `OpenCASCADE` version of `Gmsh` (Help button in the `Gmsh` GUI) must not be higher than the `OpenCASCADE` version `t8code` is linked to.
@@ -91,7 +91,7 @@ In the other adapt callback (`t8_naca_plane_adapt_callback`), we move a plane th
 
 ### Exporting curved meshes
 
-To visualize the curved meshes, we have to link `t8code` against `VTK` with the `--with-vtk` compiler flag. The inbuilt `VTK` writer is not able to export the curvature of elements. But the geometry-based refinement of the elements is still visible without `VTK` linkage.  
+To visualize the curved meshes, we have to link `t8code` against `VTK` with the `-DT8CODE_ENABLE_VTK=ON`CMake option. The inbuilt `VTK` writer is not able to export the curvature of elements. But the geometry-based refinement of the elements is still visible without `VTK` linkage.  
 With a `VTK`-linked `t8code`, we can enable the curved flag of the `t8_forest_write_vtk_ext` function to export curved elements.  
 After loading the mesh into `ParaView`, we can set the `Nonlinear Subdivision Level` in the advanced properties of the loaded files to a value bigger than 0 to see the curvature in the mesh.
 
