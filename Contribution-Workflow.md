@@ -27,6 +27,16 @@ Typically, the workload of the review process grows disproportionately with the 
 
 Use the label "Follow-up PR" to mark it as a piece of your contribution. Use the same name of your branches and an increasing number to show that the PRs are related (for example: "`my_new_feature [2/n]`" for the second PR of `n` for a new feature).
 
+### Failing version tags in PR tests
+
+It can happen, that some tests fail because of a missing version string. This means, that you are probably working from a fork, which did not synchronize its tags with the DLR-AMR repository. Github does not automatically synchronize tags between the upstream repo and the forked one. This can be fixed via:
+
+```bash
+git remote add upstream https://github.com/DLR-AMR/t8code.git
+git fetch upstream --tags
+git push origin --tags
+```
+
 ## Review Process
 
 As soon as one of the development team has been assigned responsible for your PR the review process starts. Some improvements will be suggested by our [indentation](https://github.com/DLR-AMR/t8code/wiki/Coding-Guideline#indentation), [spell-checking](https://github.com/DLR-AMR/t8code/wiki/Coding-Guideline#spell-checking) and [macro-check](https://github.com/DLR-AMR/t8code/wiki/Coding-Guideline#Compiler-Macros-to-activate-or-deactivate-sections-on-compiler-flags) workflow, some by us and maybe we want to further discuss a detail of your contribution. 
