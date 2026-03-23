@@ -97,6 +97,7 @@ Thus, the global id of tree `i` on process p is the same as the global id of p's
 
 All subshapes (faces, edges and vertices) of an element or tree also have indices according to the following figure. The lookup tables can be found in `t8_eclass/t8_eclass.h`.
 Note, that the classification of the subshapes is according to their function and not their dimension. In CFD one computes fluxes through a face and therefore the edges of a quad are also called a face in t8code.
+The edges of a pyramid do not have indices yet.
 <p align="center">
 <img width="95%" src="https://github.com/user-attachments/assets/5bf6ae17-5a7c-46e8-9d23-10a88bf2673b" />
 </p>
