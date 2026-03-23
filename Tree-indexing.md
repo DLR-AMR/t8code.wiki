@@ -1,4 +1,6 @@
-t8code uses different indexing schemes for its trees, which we discuss in this section.
+This article describes two types of indexing. The numeration of trees (tree 0, tree 1, ...) and indexing of each geometrical subshape of a tree (faces, edges and vertices).
+
+# Tree numeration
 
 We have two types of trees: Coarse trees as elements in the coarse mesh and forest trees in the forest. These correspond to each other in that each coarse tree gives rise to exactly one forest tree.
 
@@ -6,7 +8,7 @@ Additionally, we have ghost trees. These are trees that (possibly) contain ghost
 
 See also [Element indexing](https://github.com/DLR-AMR/t8code/wiki/Element-indexing)
 
-### global id
+## global id
 
 All trees are enumerated globally from 0 to T-1. This enumeration is independent of any partition and the same for the forest and coarse trees
 (i.e. global forest tree `i` corresponds to global coarse tree `i`).
@@ -14,7 +16,7 @@ All trees are enumerated globally from 0 to T-1. This enumeration is independent
 We call this index the 'global tree id' and use a `t8_gloidx_t` type to store it.
 Variables storing a global tree id are often called `gtreeid`, `global_id` or similar.
 
-### local ids
+## local ids
 
 The coarse mesh and the forest can be partitioned among the MPI ranks in their communicator (the forest always is, for the coarse mesh it is optional).
 
@@ -35,7 +37,7 @@ To convert between both, use the functions `t8_forest_ltreeid_to_cmesh_ltreeid` 
 
 
 
-### Ghosts
+## Ghosts
 
 Additionally to the local trees in the coarse mesh and forest there may also be ghost trees.
 If a coarse mesh is partitioned, its ghost trees are those non-local trees that are (face-) neighbors of the local trees.
@@ -90,3 +92,11 @@ to convert global ids.
 
 Since the partitioning is computed according to the space-filling curve index, the order of the trees will not change.
 Thus, the global id of tree `i` on process p is the same as the global id of p's first tree plus `i` (`gid(i) = gid(0) + i`).
+
+# Geometrical indexing
+
+All subshapes (faces, edges and vertices) of an element or tree also have indices according to the following figure. The lookup tables can be found in `t8_eclass/t8_eclass.h`.
+Note, that the classification of the subshapes is according to their function and not their dimension. In CFD one computes fluxes through a face and therefore the edges of a quad are also called a face in t8code.
+<p align="center">
+<img width="95%" src="https://github.com/user-attachments/assets/5bf6ae17-5a7c-46e8-9d23-10a88bf2673b" />
+</p>
