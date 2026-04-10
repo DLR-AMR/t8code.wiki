@@ -54,7 +54,7 @@ The first parameter `T8_ECLASS_TET` specifies the kind of geometric trees to use
 changes the dimension.
 `t8code` supports eight different basic tree shapes for the `cmesh`, see also `t8_eclass.h`:
 
-| element shape      | description       | Number of elements in cube |
+| element shape      | description       | Number of elements in d-cube |
 | ------------------ | ----------------- | -------------------------- |
 | T8_ECLASS_VERTEX   | 0D points         | 1                          |
 | T8_ECLASS_LINE     | 1D lines          | 1                          |
