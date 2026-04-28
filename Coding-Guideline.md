@@ -204,7 +204,7 @@ Member functions and member variables use the `snake_case`, but without the `t8_
 Template parameters use the `CamelCase` with leading `T` for templates:
 ```C++
 template <typename TType>
-class t8_snake_case{
+struct t8_snake_case{
    void snake_case(const TType variable){
       return;
    }
