@@ -6,3 +6,4 @@ Some of our CI scripts run inside a docker container. This has the advantage, th
 
 ## Git and Docker images
 For some reason using a Docker container inside a GH workflow leads to the effect, that **every** git command throws an error. This can be fixed by disabling the global ownership checks from git: `git config --global --add safe.directory '*'`. Otherwise each workflow involving a git command will fail. t8code scripts and a t8code install automatically call git commands to determine the t8code version or repository path.
+This can somehow not be offloaded to the Dockerfile of the containers.
