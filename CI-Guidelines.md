@@ -3,3 +3,6 @@ This is more like a "I already made this mistake, please read this and do not re
 
 ## Installing software in the CI (all `apt` commands)
 Some of our CI scripts run inside a docker container. This has the advantage, that we already have pre-installed packages and that we can control the environment. This means, that we avoid calling `apt` inside the CI. This not only speeds up the CI, but also makes us less prone to slow Ubuntu update servers. Every new software and every update can be installed in the appropriate docker image: https://github.com/DLR-AMR/t8code-docker-images
+
+## Git and Docker images
+For some reason using a Docker container inside a GH workflow leads to the effect, that **every** git command throws an error. This can be fixed by disabling the global ownership checks from git: `git config --global --add safe.directory '*'`. I have offloaded to the Dockerfile so nobody can forget it, but keeping this information available seems to be a good idea.
