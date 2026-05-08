@@ -64,7 +64,8 @@
 <summary><h3>Developer's Guide</h3></summary>
 
 > [Coding Guidelines](https://github.com/DLR-AMR/t8code/wiki/Coding-Guideline)  
-> [Contribution Workflow](https://github.com/DLR-AMR/t8code/wiki/Contribution-workflow)  
+> [Contribution Workflow](https://github.com/DLR-AMR/t8code/wiki/Contribution-workflow)
+> [CI Guidelines](https://github.com/DLR-AMR/t8code/wiki/CI-Guidelines)
 > [Tips](https://github.com/DLR-AMR/t8code/wiki/Tips)  
 > [Debugging with gdb](https://github.com/DLR-AMR/t8code/wiki/Debugging-with-gdb)  
 > [Debugging with valgrind](https://github.com/DLR-AMR/t8code/wiki/Debugging-with-valgrind)  
