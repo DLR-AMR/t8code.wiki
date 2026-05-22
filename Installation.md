@@ -93,6 +93,8 @@ On top of the standard CMake options, we provide the following build options:
 | ``T8CODE_CUSTOM_PARALLEL_TEST_COMMAND``  | Pass a custom test command to the parallel tests                      |``mpirun -np 4``|
 | ``T8CODE_CUSTOM_SERIAL_TEST_COMMAND``    | Build the test suites from the third party libraries sc and p4est     |   none         |
 
+## Using System SC and P4est
+If you link with an installation of SC and P4est that did not come with t8code the download of the repositories can be disabled. If the CMake Options T8CODE_USE_SYSTEM_SC and/or T8CODE_USE_SYSTEM_P4EST are set to ON t8code will not download the repositories again.
 
 ## Linking against t8code in your own CMake-based project
 
