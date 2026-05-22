@@ -1,14 +1,13 @@
 Here, we discuss how to build and install t8code from the GitHub repository on a Linux machine. The default
-build system is CMake. The old build system autotools is declared deprecated and will be completely removed with the next
-breaking release of t8code. Till then the install instructions can be found [here](https://github.com/DLR-AMR/t8code/wiki/Installation/#build-t8code-with-autotools).
+build system is CMake. The old build system autotools is declared deprecated and is no longer supported.
 
 # Build t8code with CMake
 
 ## Requirements
 
-- [libsc](https://github.com/cburstedde/libsc) (Included in t8code's git repository)
-- [p4est](https://github.com/cburstedde/p4est) (Included in t8code's git repository)
-- CMake (>v3.16)
+- [libsc](https://github.com/cburstedde/libsc) (Automatically downloaded via CMake FetchContent)
+- [p4est](https://github.com/cburstedde/p4est) (Automatically downloaded via CMake FetchContent)
+- CMake (>v3.19)
 - make
 - A CPP Compiler supporting C++20
 - MPI (>=v3.0) (MPI support for t8code is enabled by default. Disable this option if linking against MPI is not required.)
@@ -19,9 +18,6 @@ breaking release of t8code. Till then the install instructions can be found [her
 
 ```bash
 git clone git@github.com:DLR-AMR/t8code.git
-cd t8code
-git submodule init
-git submodule update
 ```
 
 2. Create a build directory
