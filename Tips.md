@@ -23,11 +23,11 @@ Here is how it works:
 
 1. Pull a docker imageof our CI via `podman pull <image_name>`, for example
    ```
-   podman pull dlramr/t8code-ubuntu:t8-dependencies`
+   podman pull dlramr/t8code-dependencies:t8-dependencies-ubuntu-gcc
    ```
 2. To enter it in interactive mode, you can use `podman run `. Note that the images themselves don't contain the t8code repository yet. To add it to the same path the CI does, it's simplest to run
    ```
-   podman run --rm -it   -v "$(pwd):/_w/t8code"   -w "/_w/t8code"   dlramr/t8code-ubuntu:t8-dependencies   /bin/bash
+   podman run --rm -it   -v "$(pwd):/_w/t8code"   -w "/_w/t8code"   dlramr/t8code-dependencies:t8-dependencies-ubuntu-gcc   /bin/bash
    ```
    either (a) from an empty folder and then clone t8code into `/_w/t8code/t8code`, or (b) from a folder already containing a subfolder `t8code` with the git repository.
 
