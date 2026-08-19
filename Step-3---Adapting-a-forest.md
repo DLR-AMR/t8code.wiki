@@ -107,7 +107,7 @@ element shape one member of type `t8_eclass_scheme_c` which provides the necessa
 for this element shape (i.e. triangle, tetrahedron, square, etc.). The element shape of the tree with number `which_tree` is stored in `tree_class`. The `scheme` parameter provides us with the scheme for the currently active element.
 We could for example use this to compute the element's level with
 ```C
-int level = scheme->t8_element_level (element);
+int level = scheme->element_get_level (element);
 ```
 
 We want to refine or coarsen an element depending on its distance from a given point.
