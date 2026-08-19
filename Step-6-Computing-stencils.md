@@ -92,50 +92,61 @@ A common usage pattern of above routine can be found in the function body of
 For our 2D uniform grid from above the code is as follows.
 Remark: The decision, where to store the neighboring data in the stencil, is done via a switch case construct.
 ```C++
-/* Fill the center of the stencil with the data of the current element. */
-stencil[1][1] = element_data[current_index].height;
+      /* Gather center point of the 3x3 stencil. */
+      stencil[1][1] = element_data[current_index].height;
+      dx[1] = element_data[current_index].dx;
+      dy[1] = element_data[current_index].dy;
 
-/* Loop over all faces of an element. */
-int num_faces = eclass_scheme->t8_element_num_faces (element);
-for (int iface = 0; iface < num_faces; iface++) {
-  int                 num_neighbors; /**< Number of neighbors for each face */
-  int                *dual_faces; /**< The face indices of the neighbor elements */
-  t8_locidx_t        *neighids; /**< Indices of the neighbor elements */
-  t8_element_t **neighbors; /*< Neighboring elements. */
-  t8_eclass_scheme_c *neigh_scheme; /*< Neighboring elements scheme. */
+      /* Loop over all faces of an element. */
+      int num_faces = scheme->element_get_num_faces (tree_class, element);
+      for (int iface = 0; iface < num_faces; iface++) {
+        int num_neighbors;              /**< Number of neighbors for each face */
+        int *dual_faces;                /**< The face indices of the neighbor elements */
+        t8_locidx_t *neighids;          /**< Indices of the neighbor elements */
+        const t8_element_t **neighbors; /*< Neighboring elements. */
+        t8_eclass_t neigh_class;        /*< Neighboring elements tree class. */
 
-  /* Collect all neighbors at the current face. */
-  t8_forest_leaf_face_neighbors (forest, itree, element,
-                                &neighbors, iface,
-                                &dual_faces,
-                                &num_neighbors,
-                                &neighids,
-                                &neigh_scheme, 1);
+        /* Collect all neighbors at the current face. */
+        t8_forest_leaf_face_neighbors (forest, itree, element, &neighbors, iface, &dual_faces, &num_neighbors,
+                                       &neighids, &neigh_class);
 
-  /* Retrieve the 'height' of the face neighbor. */
-  double height = element_data[neighids[0]].height;
+        /* Retrieve the `height` of the face neighbor. Account for two neighbors in case
+           of a non-conforming interface by computing the average. */
+        double height = 0.0;
+        if (num_neighbors > 0) {
+          for (int ineigh = 0; ineigh < num_neighbors; ineigh++) {
+            height = height + element_data[neighids[ineigh]].height;
+          }
+          height = height / num_neighbors;
+        }
 
-  /* Fill in the neighbor information of the 3x3 stencil. */
-  switch (iface) {
-    case 0: // NORTH
-      stencil[0][1] = height;
-      break;
-    case 1: // SOUTH
-      stencil[2][1] = height;
-      break;
-    case 2: // WEST
-      stencil[1][0] = height;
-      break;
-    case 3: // EAST
-      stencil[1][2] = height;
-      break;
-  }
+        /* Fill in the neighbor information of the 3x3 stencil. */
+        switch (iface) {
+        case 0:  // NORTH
+          stencil[0][1] = height;
+          dx[0] = element_data[neighids[0]].dx;
+          break;
+        case 1:  // SOUTH
+          stencil[2][1] = height;
+          dx[2] = element_data[neighids[0]].dx;
+          break;
+        case 2:  // WEST
+          stencil[1][0] = height;
+          dy[0] = element_data[neighids[0]].dy;
+          break;
+        case 3:  // EAST
+          stencil[1][2] = height;
+          dy[2] = element_data[neighids[0]].dy;
+          break;
+        }
 
-  /* Free allocated memory. Never forget this! */
-  T8_FREE(neighbors);
-  T8_FREE(dual_faces);
-  T8_FREE(neighids);
-}
+        if (num_neighbors > 0) {
+          /* Free allocated memory. */
+          T8_FREE (neighbors);
+          T8_FREE (dual_faces);
+          T8_FREE (neighids);
+        }
+      }
 ```
 Once the stencil is filled the finite difference computation from the previous
 section can be applied. Above code is just an excerpt with some details left out, especially
