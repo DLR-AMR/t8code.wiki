@@ -112,7 +112,7 @@ Therefore, we need to allocate a new array to store the volumes on their own. Th
 double *element_volumes = T8_ALLOC (double, num_local_elements);
 ```
 
-Despite writing user data, `t8_forest_vtk_write_file` also offers more control over which properties of the forest to write. 
+Aside from writing user data, `t8_forest_vtk_write_file` also offers more control over which properties of the forest to write. 
 
 | Parameter        | Description                                                  |
 | ---------------- | ------------------------------------------------------------ |
