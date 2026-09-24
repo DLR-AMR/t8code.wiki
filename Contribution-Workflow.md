@@ -15,7 +15,7 @@ We tried to minimize the additional overhead for you as much as possible. Nearly
 Please execute the steps in this order to ensure that your issue has the correct status.
 
 ### Do I have to do this for my typo/quick-fix/tiny-PR?
-No! If your code is only a couple of lines long AND has very little impact on the algorithms of t8code (a single line of changed code can have a big impact) we encourage you to directly open a PR. If no issues are referenced using the Closes-keyword, an issue is automatically created and moved into "Needs Review". That way we shouldn't miss the opening of your PR.
+No! If your code is only a couple of lines long AND has very little impact on the algorithms of t8code (a single line of changed code can have a big impact) we encourage you to go directly to step 4. and open a PR. If no issues are referenced using the Closes-keyword, an issue is automatically created and moved into "Needs Review". That way we shouldn't miss the opening of your PR.
 
 ## Pull requests
 
