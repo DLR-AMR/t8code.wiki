@@ -85,6 +85,7 @@ On top of the standard CMake options, we provide the following build options:
 | ``T8CODE_BUILD_BENCHMARKS``              | Build the benchmarks                                                  |   ``ON``       |
 | ``T8CODE_BUILD_FORTRAN_INTERFACE``       | Build t8code's Fortran interface                                      |   ``OFF``      |
 | ``T8CODE_BUILD_DOCUMENTATION``           | Build the documentation                                               |   ``OFF``      |
+| ``T8CODE_BUILD_MESH_HANDLE``             | Build the mesh handle                                                 |   ``OFF``      |
 | ``T8CODE_BUILD_SPHINX_DOCUMENTATION``    | Build documentation using sphinx                                      |   ``OFF``      |
 | ``T8CODE_BUILD_TPL_EXAMPLES``            | Build the examples from the third party libraries sc and p4est        |   ``OFF``      |
 | ``T8CODE_BUILD_TPL_TESTS``               | Build the test suites from the third party libraries sc and p4est     |   ``OFF``       |
