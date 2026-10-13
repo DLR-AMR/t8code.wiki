@@ -39,7 +39,7 @@ comments to deactivate indentation for a part of the code:
 
 You can `grep` the code base for these keywords in order to see some of the fails of `t8indent`.
 
-Additional scripts to help with indentation, can be found in the `scripts` folder, see also the corresponding [README file.](https://github.com/DLR-AMR/t8code/tree/develop/scripts#readme)
+Additional scripts to help with indentation, can be found in the `scripts` folder, see also the corresponding [README file.](https://github.com/DLR-AMR/t8code/tree/main/scripts#readme)
 
 ## Spell checking
 
