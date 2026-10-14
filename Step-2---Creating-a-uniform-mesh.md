@@ -1,6 +1,6 @@
 ## Step 2 – Creating a uniform mesh 
 
-Please have a look at  [step 0]( [Step 0 Hello World · DLR-AMR/t8code Wiki](https://github.com/DLR-AMR/t8code/wiki/Step-0---Hello-World)) and [step 1]( https://github.com/holke/t8code/wiki/Step-1---Creating-a-coarse-mesh) of the general t8code tutorials. Come back here, once you are finished.
+Please have a look at  [step 0](https://github.com/DLR-AMR/t8code/wiki/Step-0---Hello-World) and [step 1]( https://github.com/holke/t8code/wiki/Step-1---Creating-a-coarse-mesh) of the general t8code tutorials. Come back here, once you are finished.
 After creating a `cmesh ` in [step 1]( https://github.com/holke/t8code/wiki/Step-1---Creating-a-coarse-mesh), we will now build our first mesh with the mesh handle. 
 You find the code to this tutorial in `tutorials/mesh_handle/t8_mesh_step2_uniform_mesh.cxx` and it creates the executable `tutorials/mesh_handle/t8_mesh_step2_uniform_mesh`. 
 Unlike what was described in [step 1]( https://github.com/holke/t8code/wiki/Step-1---Creating-a-coarse-mesh), we do not perform the AMR operations on a forest, but rather via the `mesh_handle mesh`.
