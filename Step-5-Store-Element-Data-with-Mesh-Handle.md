@@ -1,9 +1,9 @@
 ## Step 5 – Store Element Data with Mesh Handle
 In this tutorial, we will learn how to associate custom data with the elements of a mesh and how to exchange data over the ghost elements of a parallel partition.
 You will find the code to this example in the `tutorials/mesh_handle/t8_mesh_step5_element_data.cxx` and it creates the executable `tutorials/mesh_handle/t8_mesh_step5_element_data`. 
-In the last tutorials we learned how to create a mesh handle mesh and adapt it. In [step 4](…) we also learned about algorithms for partitioning, balancing and creating a ghost layer. In this tutorial, we will start by performing all these operations in one step. After that, we will continue with building a data array and gathering data for the local elements of our process. Further we will exchange the data values of the ghost elements and output the volume data to our `.vtu` file to visualize it with Paraview. 
+In the last tutorials we learned how to create a mesh handle mesh and adapt it. In [step 4](https://github.com/DLR-AMR/t8code/wiki/Step-4-Partition,-Balance,-Ghost) we also learned about algorithms for partitioning, balancing and creating a ghost layer. In this tutorial, we will start by performing all these operations in one step. After that, we will continue with building a data array and gathering data for the local elements of our process. Further we will exchange the data values of the ghost elements and output the volume data to our `.vtu` file to visualize it with Paraview. 
 ### Adapt, Partition, Balance and Ghost
-As already explained in [step 4](…), it is possible to mix the `set_*` functions together as you wish (see `mesh.hxx`). We can thus in one step adapt a mesh, balance it, partition it and create a ghost layer. The order in which the `set_*` functions are called is irrelevant.
+As already explained in [step 4](https://github.com/DLR-AMR/t8code/wiki/Step-4-Partition,-Balance,-Ghost), it is possible to mix the `set_*` functions together as you wish (see `mesh.hxx`). We can thus in one step adapt a mesh, balance it, partition it and create a ghost layer. The order in which the `set_*` functions are called is irrelevant.
 Let us execute the example with 4 MPI processes.
 ```
 mpirun -np 4 ./t8_mesh_step5_element_data
@@ -14,7 +14,7 @@ mpirun -np 4 ./t8_mesh_step5_element_data
 <img src="https://github.com/holke/t8code/wiki/pictures/tutorials/Step5_apbg_level.png" height="350">
 </p>
 
-As expected, the resulting mesh looks like the adapted mesh from [step 4](…) before we call the adaption a second time. 
+As expected, the resulting mesh looks like the adapted mesh from [step 4](https://github.com/DLR-AMR/t8code/wiki/Step-4-Partition,-Balance,-Ghost) before we call the adaption a second time. 
 ### Build Data Array and Gather Data for the Local Elements 
 With the standard `t8_forest`, element data was managed entirely by the user. A separate array had to be allocated with enough space for both local and ghost elements, and the user was responsible for keeping the array synchronized with the elements in the forest (see [step 5](https://github.com/DLR-AMR/t8code/wiki/Step-5---Store-element-data) of the general `t8code` tutorials).
 With the `mesh_handle` interface we can do this step much simpler. Instead of managing a separate data array, the data becomes part of the mesh itself. After specifying the data type once when creating the mesh, you can directly assign data of this type to each element. Memory management and the association between elements and their data are handled automatically by our mesh. 
