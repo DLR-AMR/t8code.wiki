@@ -57,19 +57,19 @@ As already said, during an adaption you can either
 -	Refine, meaning one element gets refined into its “children”
 -	Do nothing, so the element stays the same
 When adapting, the mesh elements and connectivity get updated automatically. 
-The adaption algorithm can also be combined with other mesh-manipulative algorithms like balancing or partitioning. More information about that can be found in tutorial [step 4](…). 
+The adaption algorithm can also be combined with other mesh-manipulative algorithms like balancing or partitioning. More information about that can be found in tutorial [step 4](https://github.com/DLR-AMR/t8code/wiki/Step-4-Partition,-Balance,-Ghost). 
 Internally, adapting will still be managed by the `t8code`forest. 
 More information about adapting a mesh can be found in tutorial [step 3](https://github.com/DLR-AMR/t8code/wiki/Step-3-Adapting-a-Mesh). 
 
 ### Mesh Handle Tutorials 
 To provide an easy entry into working with the mesh handle, there are different tutorials to explain the core principals and most important aspects. 
-While the first two tutorials ([step 0](…) and [step 1](…)) are the exact same as the general t8code tutorials, all of the subsequent steps differ substantially from their “general” counterpart. 
-Because of that, it is advised to follow [step 0](…) and [step 1](…) of the general t8code tutorials and then switch over to [step 2](https://github.com/DLR-AMR/t8code/wiki/Step-2---Creating-a-uniform-mesh) of the mesh handle tutorials and continue there. 
+While the first two tutorials ([step 0](https://github.com/DLR-AMR/t8code/wiki/Step-0---Hello-World) and [step 1](https://github.com/DLR-AMR/t8code/wiki/Step-1---Creating-a-coarse-mesh)) are the exact same as the general t8code tutorials, all of the subsequent steps differ substantially from their “general” counterpart. 
+Because of that, it is advised to follow [step 0](https://github.com/DLR-AMR/t8code/wiki/Step-0---Hello-World) and [step 1](https://github.com/DLR-AMR/t8code/wiki/Step-1---Creating-a-coarse-mesh) of the general t8code tutorials and then switch over to [step 2](https://github.com/DLR-AMR/t8code/wiki/Step-2---Creating-a-uniform-mesh) of the mesh handle tutorials and continue there. 
 Currently these tutorials are available:
 | Step | Topic |
 | ------ |------------------------------------------|
 | [Step 2](https://github.com/DLR-AMR/t8code/wiki/Step-2---Creating-a-uniform-mesh) | Creating a uniform mesh from a cmesh          |
 | [Step 3](https://github.com/DLR-AMR/t8code/wiki/Step-3-Adapting-a-Mesh) | Adapting a mesh with callback functions       |
-| Step 4 | Partition, balance and ghost algorithms       |
-| Step 5 | Storing, accessing and exporting element data |
+| [Step 4](https://github.com/DLR-AMR/t8code/wiki/Step-4-Partition,-Balance,-Ghost) | Partition, balance and ghost algorithms       |
+| [Step 5](https://github.com/DLR-AMR/t8code/wiki/Step-5-Store-Element-Data-with-Mesh-Handle) | Storing, accessing and exporting element data |
 | Step A | Mesh handle competences and competence packs |
