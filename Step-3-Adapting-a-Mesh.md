@@ -35,11 +35,11 @@ template <t8_mesh_handle::T8MeshType TMeshClass>
 int
 adapt_callback_level(std::span<const typename TMeshClass::element_class> elements)
 {
-If (elements[0].get_level() < 2) 
-{
+  if (elements[0].get_level() < 2) 
+  {
 		return 1;
-}
-return 0;
+  }
+  return 0;
 }
 ```
 ### The adaption callback function
