@@ -59,7 +59,7 @@ As already said, during an adaption you can either
 When adapting, the mesh elements and connectivity get updated automatically. 
 The adaption algorithm can also be combined with other mesh-manipulative algorithms like balancing or partitioning. More information about that can be found in tutorial [step 4](…). 
 Internally, adapting will still be managed by the `t8code`forest. 
-More information about adapting a mesh can be found in tutorial [step 3](…). 
+More information about adapting a mesh can be found in tutorial [step 3](https://github.com/DLR-AMR/t8code/wiki/Step-3-Adapting-a-Mesh). 
 
 ### Mesh Handle Tutorials 
 To provide an easy entry into working with the mesh handle, there are different tutorials to explain the core principals and most important aspects. 
@@ -69,7 +69,7 @@ Currently these tutorials are available:
 | Step | Topic |
 | ------ |------------------------------------------|
 | [Step 2](https://github.com/DLR-AMR/t8code/wiki/Step-2---Creating-a-uniform-mesh) | Creating a uniform mesh from a cmesh          |
-| Step 3 | Adapting a mesh with callback functions       |
+| [Step 3](https://github.com/DLR-AMR/t8code/wiki/Step-3-Adapting-a-Mesh) | Adapting a mesh with callback functions       |
 | Step 4 | Partition, balance and ghost algorithms       |
 | Step 5 | Storing, accessing and exporting element data |
 | Step A | Mesh handle competences and competence packs |
