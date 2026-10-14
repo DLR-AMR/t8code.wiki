@@ -66,6 +66,8 @@ To provide an easy entry into working with the mesh handle, there are different 
 While the first two tutorials ([step 0](…) and [step 1](…)) are the exact same as the general t8code tutorials, all of the subsequent steps differ substantially from their “general” counterpart. 
 Because of that, it is advised to follow [step 0](…) and [step 1](…) of the general t8code tutorials and then switch over to [step 2](…) of the mesh handle tutorials and continue there. 
 Currently these tutorials are available:
+| Step | Topic |
+| ------ |------------------------------------------|
 | Step 2 | Creating a uniform mesh from a cmesh          |
 | Step 3 | Adapting a mesh with callback functions       |
 | Step 4 | Partition, balance and ghost algorithms       |
