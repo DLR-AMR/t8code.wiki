@@ -2,7 +2,7 @@
 Adaption is the process of refining and coarsening the elements in a mesh according to a given criterion. It is the core idea behind adaptive mesh refinement and thus the first major mesh handle algorithm that we discuss. 
 In this example we describe how to define an adaption criterion function and how to adapt our mesh with it.
 You find the code to this tutorial in the `tutorials/mesh_handle/t8_mesh_step3_adapt_mesh.cxx` and it creates the executable `tutorials/mesh_handle/ t8_mesh_step3_adapt_mesh`. Some functionality is outsourced to `tutorials/mesh_handle/t8_mesh_tutorials_common.hxx`as we will reuse it in the following tutorials.
-As in the previous examples ([Step 1](…) and [Step 2](…)) we will use a cube geometry for our coarse mesh, but this time modelled as a hybrid mesh with different element types (tetrahedra, prisms and hexahedra).
+As in the previous examples ([Step 1](…) and [Step 2](https://github.com/DLR-AMR/t8code/wiki/Step-2---Creating-a-uniform-mesh)) we will use a cube geometry for our coarse mesh, but this time modelled as a hybrid mesh with different element types (tetrahedra, prisms and hexahedra).
 The refinement criterion will be a geometrical one. We will refine elements if they are within a radius of 0.2 of the point ` (0.5, 0.5, 1) ` and we will coarsen the elements if they are outside a radius of 0.4.
 We start with our mesh handle mesh as in step 2 and adapt once, thus refining or coarsening by one level.
 
@@ -66,20 +66,20 @@ All we need to do now is to compute the distance between `centroid` and our poin
 Please note that the midpoint of our “adaption sphere” is also part of the user defined `adapt_data`. For our example, the struct `adapt_data` should therefore look like this:
 ```C
 struct adapt_data adapt_params = {
- { 0.5, 0.5, 1.0 },  /* Coordinates of the midpoint of the adaption sphere. */
-0.2, /* Refine if inside this radius. */
-0.4 /* Coarsen if outside this radius. */
+  { 0.5, 0.5, 1.0 },  /* Coordinates of the midpoint of the adaption sphere. */
+  0.2, /* Refine if inside this radius. */
+  0.4 /* Coarsen if outside this radius. */
 };
 ```
 Finally, we apply our criterion:
 ```C
 double dist = t8_dist<t8_3D_vec, t8_3D_vec> (element_centroid, adapt_data.midpoint);
-  if (dist < adapt_data.refine_radius) {
-    return 1;  // refine
-  }            //first check if there is a family, and only if yes check if we should coarsen.
-  else if ((elements.size () > 1) && (dist > adapt_data.coarsen_radius)) {
-    return -1;  // coarsen
-  }
+if (dist < adapt_data.refine_radius) {
+   return 1;  // refine
+}            //first check if there is a family, and only if yes check if we should coarsen.
+else if ((elements.size () > 1) && (dist > adapt_data.coarsen_radius)) {
+   return -1;  // coarsen
+}
   return 0;  // do nothing
 ```
 In the end we should get a result, that looks like this:
