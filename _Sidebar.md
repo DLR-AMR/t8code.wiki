@@ -34,6 +34,8 @@
  >> [Mesh Handle Tutorial Overview](https://github.com/DLR-AMR/t8code/wiki/Mesh-Handle-Tutorial-Overview)  
  >>> [Step 2   Creating a uniform mesh](https://github.com/DLR-AMR/t8code/wiki/Step-2---Creating-a-uniform-mesh)
  >>> [Step 3   Adapting a mesh](https://github.com/DLR-AMR/t8code/wiki/Step-3-Adapting-a-Mesh)
+ >>> [Step 4   Partition, Balance, Ghost](https://github.com/DLR-AMR/t8code/wiki/Step-4-Partition,-Balance,-Ghost)
+ >>> [Step 5   Store Element Data with Mesh Handle](https://github.com/DLR-AMR/t8code/wiki/Step-5-Store-Element-Data-with-Mesh-Handle)
 
 </details>
 
