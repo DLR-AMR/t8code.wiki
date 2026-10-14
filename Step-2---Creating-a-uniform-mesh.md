@@ -4,7 +4,7 @@ After creating a `cmesh ` in this step 1 example, we will now build our first me
 You will find the code to this example in `tutorials/mesh_handle/t8_mesh_step2_uniform_mesh.cxx` and it creates the executable `tutorials/mesh_handle/t8_mesh_step2_uniform_mesh`. 
 Unlike what was described in [step 1]( https://github.com/holke/t8code/wiki/Step-1---Creating-a-coarse-mesh), we do not perform the AMR operations on a forest, but rather via the `mesh_handle mesh`.
 In this example we create a basic mesh as a uniformly refined `cmesh`. That means that every element of a given coarse mesh is on the same refinement level. 
-This is usually the first step in creating a mesh and the mesh can then later be adapted to any given criterion, which we will do in [step 3](…). 
+This is usually the first step in creating a mesh and the mesh can then later be adapted to any given criterion, which we will do in [step 3](https://github.com/DLR-AMR/t8code/wiki/Step-3-Adapting-a-Mesh). 
 
 <p align="center">
 <img src="https://github.com/holke/t8code/wiki/pictures/tutorials/Step2_uniformForest_Cubelvl3cmesh.png" height="350">
