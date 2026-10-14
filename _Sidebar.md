@@ -32,6 +32,7 @@
  >>> [Feature   Curved meshes](https://github.com/DLR-AMR/t8code/wiki/Feature---Curved-meshes)  
 
  >> [Mesh Handle Tutorial Overview](https://github.com/DLR-AMR/t8code/wiki/Mesh-Handle-Tutorial-Overview)  
+ >>> [Step 2   Creating a uniform mesh](https://github.com/DLR-AMR/t8code/wiki/Step-2---Creating-a-uniform-mesh)
 
 </details>
 
