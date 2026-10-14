@@ -64,11 +64,11 @@ More information about adapting a mesh can be found in tutorial [step 3](…).
 ### Mesh Handle Tutorials 
 To provide an easy entry into working with the mesh handle, there are different tutorials to explain the core principals and most important aspects. 
 While the first two tutorials ([step 0](…) and [step 1](…)) are the exact same as the general t8code tutorials, all of the subsequent steps differ substantially from their “general” counterpart. 
-Because of that, it is advised to follow [step 0](…) and [step 1](…) of the general t8code tutorials and then switch over to [step 2](…) of the mesh handle tutorials and continue there. 
+Because of that, it is advised to follow [step 0](…) and [step 1](…) of the general t8code tutorials and then switch over to [step 2](https://github.com/DLR-AMR/t8code/wiki/Step-2---Creating-a-uniform-mesh) of the mesh handle tutorials and continue there. 
 Currently these tutorials are available:
 | Step | Topic |
 | ------ |------------------------------------------|
-| Step 2 | Creating a uniform mesh from a cmesh          |
+| [Step 2](https://github.com/DLR-AMR/t8code/wiki/Step-2---Creating-a-uniform-mesh) | Creating a uniform mesh from a cmesh          |
 | Step 3 | Adapting a mesh with callback functions       |
 | Step 4 | Partition, balance and ghost algorithms       |
 | Step 5 | Storing, accessing and exporting element data |
