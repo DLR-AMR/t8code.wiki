@@ -30,7 +30,7 @@ When creating the mesh, this type is registered as the element data type by addi
 ```C
 using mesh_class = t8_mesh_handle::mesh<t8_mesh_handle::data_element_competences,                                      t8_mesh_handle::data_mesh_competences<data_per_element_type>>;
 ```
-(For a deeper dive into mesh handle competences and competence packs, look into [step A](…) of the mesh handle tutorials.)
+(For a deeper dive into mesh handle competences and competence packs, look into [step A](https://github.com/DLR-AMR/t8code/wiki/Step-A-Mesh-Competences) of the mesh handle tutorials.)
 With this, the mesh now allocates and manages storage for a data vector of type `data_per_element_type` with one entry per (local) element.
 To assign data values, we simply iterate over the elements of the mesh. For each element, we create an instance of our data structure and store it with `.set_element_data()`:
 ```C
