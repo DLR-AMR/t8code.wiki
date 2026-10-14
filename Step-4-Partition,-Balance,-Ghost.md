@@ -1,5 +1,5 @@
 ## Step 4 – Partition, Balance and Ghost with the Mesh handle 
-In this tutorial we get to know the other main mesh manipulation algorithms besides adapt (See [step 3](…)). Additionally, we will learn more about how we can perform multiple of these algorithms simultaneously on the same mesh.
+In this tutorial we get to know the other main mesh manipulation algorithms besides adapt (See [step 3](https://github.com/DLR-AMR/t8code/wiki/Step-3-Adapting-a-Mesh)). Additionally, we will learn more about how we can perform multiple of these algorithms simultaneously on the same mesh.
 You find the code to this example in the `tutorials/mesh_handle/t8_mesh_step4_partition_balance_ghost.cxx` and it creates the executable `tutorials/mesh_handle/t8_mesh_step4_partition_balance_ghost`. 
 
 ### Example Preparation
