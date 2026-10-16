@@ -71,5 +71,6 @@ No matter in which order you call the functions, the main algorithm are executed
 2.	Partition
 3.	Balance
 4.	Ghost
+
 In our example we did this separately to have a closer look at the outputs of each individual step.  
 The function `set_balance()` has an additional parameter, called “no_repartition”. By default, this is set to `false`, meaning that after you call this function, there will also be a repartition to maintain a load balance. If you do not want that, you have to call `set_balance(true) ` or `set_balance(1) ` instead. 
