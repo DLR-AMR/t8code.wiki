@@ -14,10 +14,7 @@ As already explained in [step 5](https://github.com/DLR-AMR/t8code/wiki/Step-5-S
 Generally, there are different competence packs predefined. Each of them includes several competences, but you can also combine two packs into one with the help of `competence_pack_union` or even build your packs individually by defining them and listing your needed competences. 
 We will start by fusing two of the predefined competence packs into one with the help of `competence_pack_union`. The first one is the predefined default competence pack for all cache competences and the second one is for all the element data competences. 
 ```C
-using element_competences  =
-union_competence_packs_type<
-all_cache_element_competences, 
-data_element_competences_basic>;
+using element_competences = union_competence_packs_type<all_cache_element_competences, data_element_competences_basic>;
 ```
 Please note that this doesn’t have to be done, but it is a neat way to keep things organized and keep the code cleaner. 
 After this step we will have to define our mesh type with
