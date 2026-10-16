@@ -26,11 +26,7 @@ Our defined `element_competences` pack broadens the number of functions we can c
 The `mesh_competences` on the other hand increase the number of functions we can call regarding our mesh. This could be `mesh.repartition_element_data()` or `mesh.set_interpolate_callback`. 
 With this mesh type we are now able to define our mesh:
 ```C
-auto base_mesh = 
-        handle_hypercube_hybrid_uniform_default<mesh_type>(
-            level,
-            comm
-            );
+auto base_mesh = handle_hypercube_hybrid_uniform_default<mesh_type>( level, comm );
 ```
 This is now a generic hybrid hypercube mesh as used in the previous steps but with the difference, that this mesh now includes all the competences we listed above. 
 
