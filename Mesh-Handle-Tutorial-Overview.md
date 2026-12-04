@@ -75,4 +75,4 @@ Currently these tutorials are available:
 | [Step 7](https://github.com/DLR-AMR/t8code/wiki/Step-7-Interpolating-with-the-Mesh-Handle) | Interpolating user defined element data |
 | [Step A](https://github.com/DLR-AMR/t8code/wiki/Step-A-Mesh-Competences) | Mesh handle competences and competence packs |
 
-(Please note that we left out step 6 intentionally, so the numeration and topics line up with the general t8code tutorial)
+(Please note that we left out step 6 intentionally, so the numeration and topics line up with the general t8code tutorials)
