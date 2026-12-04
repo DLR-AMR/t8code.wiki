@@ -72,4 +72,7 @@ Currently these tutorials are available:
 | [Step 3](https://github.com/DLR-AMR/t8code/wiki/Step-3-Adapting-a-Mesh) | Adapting a mesh with callback functions       |
 | [Step 4](https://github.com/DLR-AMR/t8code/wiki/Step-4-Partition,-Balance,-Ghost) | Partition, balance and ghost algorithms       |
 | [Step 5](https://github.com/DLR-AMR/t8code/wiki/Step-5-Store-Element-Data-with-Mesh-Handle) | Storing, accessing and exporting element data |
+| [Step 7](https://github.com/DLR-AMR/t8code/wiki/Step-7-Interpolating-with-the-Mesh-Handle) | Interpolating user defined element data |
 | [Step A](https://github.com/DLR-AMR/t8code/wiki/Step-A-Mesh-Competences) | Mesh handle competences and competence packs |
+
+(Please note that we left out step 6 intentionally, so the numeration and topics line up with the general t8code tutorial)
