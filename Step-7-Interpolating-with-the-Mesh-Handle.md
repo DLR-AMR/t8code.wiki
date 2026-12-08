@@ -105,6 +105,7 @@ In code this would look somewhat like:
   mesh.commit (); 
 ```
 This will first adapt the mesh. Then it will interpolate the element data according to our interpolation callback. After that, it will first repartition the mesh and then repartition the element data that was interpolated. In the end, the ghost layer will be created and all the element data will be exchanged with the ghost elements. For more detail, look into the documentation of the ´commit()´ method of the mesh found in `mesh.hxx` in the `mesh_handle` folder. 
+
 During these steps, we also export the initial mesh (as seen above), as well as the adapted and interpolated mesh to compare the results in Paraview: 
 
 <p align="center">
