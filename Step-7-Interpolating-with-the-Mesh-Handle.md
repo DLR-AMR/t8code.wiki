@@ -94,8 +94,17 @@ if (refine == 0) {
 Once this callback function is implemented, the rest of the interpolation becomes intuitive. As in the previous steps we start by defining our adaptation parameters, then we calculate the initial element data with a loop over all elements. 
 
 After that, we set our adaption flag with `.set_adapt(…)`, as well as the partition and ghost flags. Moreover, we set the new interpolation flag with `.set_interpolate_callback(interpolate_callback<TMeshClass>)`. 
-In the end, we call `.commit()` to commit the mesh. This will first adapt and repartition the mesh. After that, it will automatically exchange all the ghost data. Lastly, it will interpolate the data automatically according to the repartitioned mesh. 
-
+In the end, we call `.commit()` to commit the mesh. 
+In code this would look somewhat like:
+```C
+  mesh.set_adapt (
+    TMeshClass::template mesh_adapt_callback_wrapper<adapt_data> (adapt_callback_sphere<TMeshClass>, adapt_params));
+  mesh.set_interpolate_callback (interpolate_callback<TMeshClass>);
+  mesh.set_partition ();
+  mesh.set_ghost ();
+  mesh.commit (); 
+```
+This will first adapt the mesh. Then it will interpolate the element data according to our interpolation callback. After that, it will first repartition the mesh and then repartition the element data that was interpolated. In the end, the ghost layer will be created and all the element data will be exchanged with the ghost elements. For more detail, look into the documentation of the ´commit()´ method of the mesh found in `mesh.hxx` in the `mesh_handle` folder. 
 During these steps, we also export the initial mesh (as seen above), as well as the adapted and interpolated mesh to compare the results in Paraview: 
 
 <p align="center">
