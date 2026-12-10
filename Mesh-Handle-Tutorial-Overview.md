@@ -4,27 +4,26 @@ We decided to develop the mesh handle part of `t8code`, because, while the tree 
 The idea is, that the mesh handle integrates seamless into your existing solvers with little changes. We provide an iterable, unstructured-like data structure. It combines the intuitive usability and flexibility of standard meshes with the performant, dynamic refinement capabilities of `t8code`.
 
 ### Library Structure
-Please note: the mesh handle has its own library. If you want to use it, turn the option ‘T8CODE_BUILD_MESH_HANDLE’ to ‘ON’ and link against the target ‘T8_MESH_HANDLE’ in addition to the usual t8code target please.
-The mesh_handle library is structured as follows; 
--`mesh.hxx` defines the mesh of the handle. This is the central file of the mesh handle.
--`mesh_handle.hxx` is a convenience header for the mesh_handle. Include this next to t8.h for most of the basic t8code mesh_handle functionality. 
-- Competences are files that define additional features of an element to access additional data, including:
--`Element data`
-- used to save, export and work with element data of a custom type, for example pressure or velocity
--`Cache competences`
-- Used to cut down runtime at the expense of storage space. Explained in more detail below 
--`Helper for discontinuous Galerkin methods` 
-- `competence_pack.hxx` predefines some basic competence packs but also the ability to create custom competence packs. 
--`Constructor_wrappers.hxx` allows to construct a mesh handle mesh directly with a `cmesh` instead of a forest
--`Mesh_io.hxx` allows to output results in vtk format. 
--`element.hxx` defines mesh elements and contains the most used functions like getters for shape, volume or diameter. 
+Please note: the mesh handle has its own library. If you want to use it, turn the option `T8CODE_BUILD_MESH_HANDLE` to `ON` and link against the target `T8_MESH_HANDLE` in addition to the usual t8code target please.
+The mesh_handle library is structured as follows
+* `mesh.hxx` defines the mesh of the handle. This is the central file of the mesh handle.
+* `element.hxx` defines mesh elements and contains the most used functions like getters for shape, volume or diameter. 
+* `mesh_handle.hxx` is a convenience header for the mesh_handle. Include this next to t8.h for most of the basic t8code mesh_handle functionality. 
+* `constructor_wrappers.hxx` allows to construct a mesh handle mesh directly with a `cmesh` instead of a forest
+* `mesh_io.hxx` allows to output results in vtk format. 
+*  Competences are files that define additional features of an element to access additional data, including:
+   * `Element data` used to save, export and work with element data of a custom type, for example pressure or velocity
+   * `Cache competences` used to cut down runtime at the expense of storage space. Explained in more detail below 
+   * Helper for discontinuous Galerkin methods
+*  `competence_pack.hxx` predefines some basic competence packs but also the ability to create custom competence packs. 
 
 ### The Concept: Forest to Unstructured Mesh
 The mesh handle interface provides an unstructured mesh abstraction on top of a `t8code` forest. The mesh handle should be just as easy to use as an unstructured mesh data structure. Internally, all operations are translated to the corresponding efficient forest operations. 
 Typical Operations needed by many users include
--Iterating over cells
--Accessing neighboring cells
--Querying faces, edges and vertices
+* Iterating over cells
+* Accessing neighboring cells
+* Querying faces, edges and vertices
+
 While `t8code` already provides these operations through its forest-based structures, its hierarchical approach requires users to interact with elements in a fundamentally different way compared to the standard workflows of conventional meshes. 
 When using the mesh handle interface, you can access mostly the same functionality with very similar function names. For example, if you would like to use the balancing function on a forest, you would have to write:
 ```C
@@ -53,9 +52,10 @@ Internally, the interface uses `t8code`’s topology and neighbor search mechani
 Adapting a mesh is done via an adaption callback method. This function has to be created and given into the adaption by the user. Here you can differ whether you want to adapt with user data or without. An example for an adaption without user data could be, that every element, with a volume bigger than x gets refined. 
 On the other hand, adaption with user data could be, that every element in a user set radius gets refined and everything else gets coarsened. 
 As already said, during an adaption you can either
--	Coarsen, meaning a family of elements gets united into one bigger one
--	Refine, meaning one element gets refined into its “children”
--	Do nothing, so the element stays the same
+* Coarsen, meaning a family of elements gets united into one bigger one
+* Refine, meaning one element gets refined into its “children”
+* Do nothing, so the element stays the same
+
 When adapting, the mesh elements and connectivity get updated automatically. 
 The adaption algorithm can also be combined with other mesh-manipulative algorithms like balancing or partitioning. More information about that can be found in tutorial [step 4](https://github.com/DLR-AMR/t8code/wiki/Step-4-Partition,-Balance,-Ghost). 
 Internally, adapting will still be managed by the `t8code`forest. 
